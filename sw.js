@@ -1,10 +1,10 @@
 /* Unique Taha - service worker (offline support + installable app).
-   Change VERSION whenever you want every phone to drop its old cache. */
+   Change VERSION whenever clients should replace their old cache. */
 'use strict';
-const VERSION = '2026-11-05-3b11031d-fast';   // rewritten by bump-version.py
+const VERSION = '2026-11-28-58b61e44';   // rewritten by bump-version.py
 const CACHE = 'uniquetaha-' + VERSION;
 /* BUMP:ASSETS */
-const ASSETS = ['/style.css?v=1923b770', '/app.js?v=e71be902', '/fx.js?v=cebaf90d', '/pwa.js?v=4a5fe439'];
+const ASSETS = ['/style.css?v=6d3a8424', '/app.js?v=e71be902', '/fx.js?v=90748b70', '/pwa.js?v=0ded139f'];
 /* /BUMP */
 // Only what the page needs to start offline. Big images (sprites, install icons) are cached the first time they are used.
 const CORE = ['/', '/index.html', '/site.webmanifest', '/logo.webp', '/favicon-32.png', '/app-icon.webp'].concat(ASSETS);
@@ -12,7 +12,7 @@ const CORE = ['/', '/index.html', '/site.webmanifest', '/logo.webp', '/favicon-3
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE)
-            .then((cache) => Promise.all(CORE.map((url) => cache.add(url).catch(() => null))))
+            .then((cache) => cache.addAll(CORE))
             .then(() => self.skipWaiting())
     );
 });
@@ -44,12 +44,19 @@ async function handleNavigation(event) {
     const url = new URL(event.request.url);
     const cache = await caches.open(CACHE);
     if (!isHome(url)) {
-        try { return await fetch(event.request); }
+        try {
+            const response = await fetch(event.request);
+            if (response && response.ok && response.type === 'basic') {
+                event.waitUntil(cache.put(event.request, response.clone()));
+            }
+            return response;
+        }
         catch (e) { return (await cache.match(event.request)) || offlinePage(); }
     }
     // Home page: network first (so updates show up), cached copy when offline or slow.
     const network = fetch('/index.html', { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
-        if (res && res.ok && res.type === 'basic') event.waitUntil(cache.put('/index.html', res.clone()));
+        if (!res || !res.ok || res.type !== 'basic') throw new Error('Home page request failed');
+        event.waitUntil(cache.put('/index.html', res.clone()));
         return res;
     });
     const cached = (await cache.match('/index.html')) || (await cache.match('/'));

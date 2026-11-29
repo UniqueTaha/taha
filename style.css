@@ -2047,6 +2047,7 @@
         .footer-hint kbd { display: inline-block; min-width: 1.6em; padding: 0 6px; margin: 0 2px; font: 700 .72rem 'Courier New', monospace; color: #ffd27a; border: 1px solid rgba(255, 178, 26, .5); border-radius: 3px; background: rgba(255, 178, 26, .08); }
             .fx-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
         .fx-btn { font: inherit; font-size: .82rem; color: #d9ccf2; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .22); padding: 6px 12px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+        .fx-controls > a.fx-btn { text-decoration: none; }
         .fx-btn:hover { border-color: #ffb21a; color: #fff; background: rgba(255, 178, 26, .1); }
         .fx-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     

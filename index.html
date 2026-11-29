@@ -184,10 +184,10 @@
 }
 </script>
 
-    <link rel="stylesheet" href="style.css?v=1923b770">
+    <link rel="stylesheet" href="style.css?v=6d3a8424">
     <script src="app.js?v=e71be902" defer></script>
-    <script src="fx.js?v=cebaf90d" defer></script>
-    <script src="pwa.js?v=4a5fe439" defer></script>
+    <script src="fx.js?v=90748b70" defer></script>
+    <script src="pwa.js?v=0ded139f" defer></script>
 </head>
 <body>
 
@@ -436,7 +436,8 @@
                         <button type="button" class="fx-btn" data-fx="intro">▶ ورود دوباره</button>
                         <button type="button" class="fx-btn" data-fx="drop">▼ ایردراپ</button>
                         <button type="button" class="fx-btn" data-fx="radar">◎ مینی‌مپ</button>
-                        <button type="button" class="fx-btn" id="appInstallBtn" data-app="install" hidden>⬇ نصب برنامه</button>
+                        <a class="fx-btn" href="pubg-profile.html" target="_blank" rel="noopener noreferrer">🎮 نمایش اکانت پابجی</a>
+                        <button type="button" class="fx-btn" id="appInstallBtn" data-app="install" hidden>⬇ افزودن به صفحهٔ اصلی</button>
                     </div>
                 </div>
             </div>
@@ -490,17 +491,17 @@
 
 
 
-    <!-- App install bar (shown by the PWA script; never in the installed app) -->
-    <aside class="app-install" id="appInstall" role="dialog" aria-labelledby="appInstallTitle" hidden>
+    <!-- App install help (opened only when requested; hidden in the installed app) -->
+    <aside class="app-install" id="appInstall" role="region" aria-labelledby="appInstallTitle" aria-describedby="appInstallDesc" hidden>
         <img class="app-install-icon" data-src="app-icon.webp" alt="" width="48" height="48">
         <div class="app-install-text">
-            <strong id="appInstallTitle">نصب برنامه یونیک طاها</strong>
-            <p id="appInstallDesc">مثل یک اپ روی گوشیت نصب می‌شه: آیکون خودش، تمام‌صفحه و حتی بدون اینترنت.</p>
+            <strong id="appInstallTitle">افزودن یونیک طاها به صفحهٔ اصلی</strong>
+            <p id="appInstallDesc">روش افزودن به دستگاه و مرورگرت بستگی دارد.</p>
             <ol class="app-install-steps" id="appInstallSteps" hidden></ol>
         </div>
         <div class="app-install-actions">
-            <button type="button" class="app-install-go" id="appInstallGo">نصب</button>
-            <button type="button" class="app-install-later" id="appInstallLater">بعداً</button>
+            <button type="button" class="app-install-go" id="appInstallGo" hidden>نصب</button>
+            <button type="button" class="app-install-later" id="appInstallLater">بستن</button>
         </div>
     </aside>
     <div class="app-toast" id="appToast" role="status" hidden><span>نسخه جدید برنامه آماده است.</span><button type="button" id="appToastBtn">بروزرسانی</button></div>
