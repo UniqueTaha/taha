@@ -32,7 +32,7 @@
 - `<html lang="fa" dir="rtl">`. تم تاریک قرمز با حس بازی (HUD): قطب‌نما، نوار سلامت (پیشرفت اسکرول)، kill feed، نشانگر هدف، کلیدهای میان‌بر ۱ تا ۶ برای باز کردن کارت‌ها، دکمه «کپی لینک» برای هر کارت، ستاره و شهاب.
 - **قانون پوشه:** همه فایل‌ها تو یک پوشه (ریشه) هستن و زیرپوشه نمی‌سازیم. تنها استثنا `.github/workflows/live-status.yml` است چون GitHub فقط از اون مسیر Action اجرا می‌کنه. هیچ فایل جدیدی رو تو زیرپوشه نذار.
 - فایل‌ها در ریشه: `index.html`، `logo.png`، `favicon.ico`، `og.jpg`، `site.webmanifest`، `robots.txt`، `sitemap.xml`، `llms.txt`، `llms-full.txt`، `humans.txt`، `CNAME`، فایل کلید IndexNow (`95ad9b9623f52bf0c6e07340f961af1f.txt`) و `INDEXNOW-README.txt`، `live-status.json`، `live-status-worker.js`، `wrangler.toml`، `update_live_status.py`، `push_live_status.py`، `run.example.bat`، `live-status.php`، `live-status-server.mjs`، `README.md`، `AI-PROMPT.md`، `.gitignore`.
-- صفحهٔ پروفایل پابجی فعلاً آزمایشی و جداست: `pubg-profile.html`, `pubg-profile.css`, `pubg-profile.js`, `pubg-lobby.jpg`, `pubg-profile.jpg`. دکمهٔ فوتر آن را در تب جدید باز می‌کند؛ متن نام و آیدی از اطلاعات تأییدشدهٔ صاحب سایت می‌آید و هر کدام جداگانه کپی می‌شود.
+- صفحهٔ پروفایل پابجی فعلاً آزمایشی و جداست: `pubg-profile.html`, `pubg-profile.css`, `pubg-profile.js`, `pubg-lobby.webp`, `pubg-profile.webp`. دکمهٔ فوتر آن را در تب جدید باز می‌کند؛ متن نام و آیدی از اطلاعات تأییدشدهٔ صاحب سایت می‌آید و هر کدام جداگانه کپی می‌شود.
 
 ## ۴) ساختار صفحه (بالا به پایین)
 1. **ورود با پاراشوت** (`#loader`، حدود ۳ ثانیه): هواپیما، لوگو با چتر، فرود، حلقه شوک و عنوان. هر نشست یک بار (`sessionStorage.introSeen`، کلاس `no-intro` روی `<html>`)، با کلیک/Esc/Enter/Space/دکمه `#introSkip` رد می‌شه، با `prefers-reduced-motion` اجرا نمی‌شه، بدون JavaScript با CSS خودش محو می‌شه. `?intro` اجبارش می‌کنه. تا وقتی فعاله `window.__introActive` درسته و کلیدهای ۱ تا ۶ کار نمی‌کنن.
@@ -65,7 +65,7 @@
 قوانین سخت: خطا هرگز «آفلاین» نشه (فقط `unknown`). `unknown` یعنی چیپ مخفی و دکمه «رفتن به کانال آپارات». «لایو» قدیمی هرگز نمایش داده نشه. روش‌های پشتیبان: `push_live_status.py` روی کامپیوتر ایرانی (با GitHub API)، `live-status.php` یا `live-status-server.mjs` روی هاست/سرور ایرانی؛ آدرسشون باید تو آرایه `LIVE_STATUS_SOURCES` اضافه بشه.
 
 ## ۶ب) برنامه موبایل (PWA)
-- `site.webmanifest` (id `/`، `start_url` `/?source=app`، standalone، آیکون ۱۹۲ و ۵۱۲ و maskable، دو screenshot، دو shortcut `?go=live` و `?go=donate`)، `sw.js` (کش `uniquetaha-<VERSION>`؛ صفحه اصلی network-first با بازگشت به کش بعد از ۰٫۸ ثانیه یا خطای شبکه؛ دارایی‌های هم‌دامنه stale-while-revalidate؛ **هرگز** کش نکردن `/live-status.json`، `/sw.js` و هر دامنهٔ دیگر مثل Worker و آپارات)، `apple-touch-icon.png`.
+- `site.webmanifest` (id `/`، `start_url` `/?source=app`، standalone، آیکون ۱۹۲ و ۵۱۲ و maskable، دو screenshot به‌صورت WebP، دو shortcut `?go=live` و `?go=donate`)، `sw.js` (کش `uniquetaha-<VERSION>`؛ صفحه اصلی network-first با بازگشت به کش بعد از ۰٫۸ ثانیه یا خطای شبکه؛ دارایی‌های هم‌دامنه stale-while-revalidate؛ **هرگز** کش نکردن `/live-status.json`، `/sw.js` و هر دامنهٔ دیگر مثل Worker و آپارات)، `apple-touch-icon.png`.
 - تو `index.html`: `viewport-fit=cover`، متاهای iOS، CSS safe-area، راهنمای افزودن `#appInstall` (Android/desktop: `beforeinstallprompt` اگر پشتیبانی شود؛ iOS: راهنمای اشتراک‌گذاری؛ بقیه: راهنمای عمومی)، دکمه `#appInstallBtn`، پیام به‌روزرسانی `#appToast` و `window.uniqueTahaApp`. راهنما فقط با درخواست کاربر باز می‌شود؛ پنجرهٔ خودکار ندارد. وقتی برنامه در حالت standalone است، دکمه نصب پنهان می‌شود.
 - راهنمای نصب با انتخاب کاربر باز می‌شود؛ `?install` برای آزمایش دستی است. میانبرها با `window.__fxBlocking` و حذف `#dropIn` منتظر می‌مانند.
 - هر تغییر تو دارایی‌ها: `VERSION` تو `sw.js` رو بالا ببر. فقط ساختار فلت (بدون زیرپوشه، به‌جز `.github` و در صورت نیاز `.well-known`).
@@ -86,7 +86,7 @@
 - قانون پوشه همچنان: همه فایل‌ها تو یک پوشه (به‌جز `.github` و در صورت نیاز `.well-known`).
 
 ## ۶ث) صفحهٔ اکانت پابجی
-- فایل‌ها: `pubg-profile.html` (با آیکون‌های SVG به‌صورت `<symbol>`)، `pubg-profile.css`، `pubg-profile.js`، تصویرها `pubg-lobby.jpg` و `pubg-profile.jpg` (۱۲۸۰×۵۷۶). نسخه‌ها با `?v=` و `bump-version.py` مدیریت می‌شن. هیچ‌چیز بیرونی بارگذاری نمی‌شه.
+- فایل‌ها: `pubg-profile.html` (با آیکون‌های SVG به‌صورت `<symbol>`)، `pubg-profile.css`، `pubg-profile.js`، تصویرها `pubg-lobby.webp` و `pubg-profile.webp` (۱۲۸۰×۵۷۶). نسخه‌ها با `?v=` و `bump-version.py` مدیریت می‌شن. هیچ‌چیز بیرونی بارگذاری نمی‌شه.
 - محتوا ثابت و باید دقیق بمونه: نام `UniqueūTaha` (با ū یعنی U+016B) و آیدی `51599312318`؛ هر کدوم دکمه کپی جدا (`.copy-button[data-copy]`). پیام کپی تو `#copyFeedback` (`role=status`، `aria-live=polite`). روی تصویر لابی هیچ متن، برچسب یا اطلاعاتی نباید باشه؛ مشخصات بیرون از تصویر هستن.
 - طراحی: رنگ‌ها و فونت همون `style.css` اصلی (`--red #ff2a36`، `--red-600 #e5000f`، `--red-700 #a3000d`، `--red-soft #ff6b6b`). گوشه‌های بریده با `clip-path`.
 - **قانون سبک بودن:** فقط `transform` و `opacity` انیمیت بشن. `filter`، `text-shadow`، `box-shadow` و `top` انیمیت نشن، `clip-path` روی عنصر بزرگ که داخلش چیزی انیمیت می‌شه نذار، و تعداد انیمیشن‌های بی‌نهایت کم باشه (اندازه‌گیری: ۲۳ فریم/ثانیه با جلوه‌های سنگین، ۵۵ بعد از سبک کردن، روی CPU چهار برابر کندتر).

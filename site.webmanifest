@@ -20,8 +20,8 @@
     { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "/screenshot-narrow.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "صفحه اصلی برنامه یونیک طاها" },
-    { "src": "/screenshot-wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "نسخه دسکتاپ برنامه یونیک طاها" }
+    { "src": "/screenshot-narrow.webp", "sizes": "540x960", "type": "image/webp", "form_factor": "narrow", "label": "صفحه اصلی برنامه یونیک طاها" },
+    { "src": "/screenshot-wide.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "نسخه دسکتاپ برنامه یونیک طاها" }
   ],
   "shortcuts": [
     {

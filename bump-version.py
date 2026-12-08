@@ -16,7 +16,7 @@ CORE_FILES = PAGE_FILES["index.html"]
 FILES = [name for page_files in PAGE_FILES.values() for name in page_files]
 IMAGES = [
     "logo.webp", "favicon-32.png", "app-icon.webp", "c130-front.webp",
-    "c130-side.webp", "c130-rear34.webp", "pubg-lobby.jpg", "pubg-profile.jpg",
+    "c130-side.webp", "c130-rear34.webp", "pubg-lobby.webp", "pubg-profile.webp",
 ]
 
 
