@@ -153,50 +153,106 @@
 
         /* ================= 2) RADAR MINIMAP ================= */
         guard('radar', function () {
-            var radar=document.getElementById('radar'), toggle=document.getElementById('radarToggle');
-            var captionText=document.getElementById('radarCaptionText'), world=document.getElementById('radarWorld'), nodeBox=document.getElementById('radarMapNodes');
+            var radar=document.getElementById('radar'),toggle=document.getElementById('radarToggle');
+            var captionText=document.getElementById('radarCaptionText'),world=document.getElementById('radarWorld'),nodeBox=document.getElementById('radarMapNodes');
             if(!radar||!toggle||!world||!nodeBox)return;
-            var targets=[];
-            function addTarget(el,label,action){if(el&&targets.every(function(t){return t.el!==el;}))targets.push({el:el,label:label,action:action||null});}
+            var targets=[],nodes=[],current=-1,hoverIndex=-1,smooth=!calm,worldHeight=1800;
+            function addTarget(el,label,kind,action){if(el&&targets.every(function(t){return t.el!==el;}))targets.push({el:el,label:label,kind:kind||'section',action:action||null});}
             addTarget(document.querySelector('.header'),'هدر و لایو');
-            slice(document.querySelectorAll('.social-card')).forEach(function(el){var h=el.querySelector('h2');addTarget(el,h?h.textContent.trim():'شبکه اجتماعی');});
+            var socialCards=slice(document.querySelectorAll('.social-card'));
+            var socialNames=['اینستاگرام','یوتیوب','آپارات','روبیکا','حمایت مالی','تلگرام'];
+            socialCards.forEach(function(el,i){addTarget(el,socialNames[i]||'شبکه اجتماعی','social');});
             addTarget(document.querySelector('.hotkey-hint'),'راهنمای میان‌برها');
             addTarget(document.getElementById('about'),'درباره یونیک طاها');
             addTarget(document.getElementById('about-en'),'About Unique Taha');
             addTarget(document.getElementById('faq'),'سؤالات متداول');
             addTarget(document.querySelector('.footer'),'فوتر و میان‌برها');
-            slice(document.querySelectorAll('.fx-btn')).forEach(function(el){var k=el.getAttribute('data-fx'),label=k==='intro'?'ورود دوباره':(k==='drop'?'ایردراپ':'نمایش مینی‌مپ');addTarget(el,label,function(){el.click();});});
-            var profile=document.querySelector('a[href="pubg-profile.html"]');addTarget(profile,'اکانت پابجی',function(){profile.click();});
-            var install=document.getElementById('appInstallBtn');if(install&&getComputedStyle(install).display!=='none')addTarget(install,'نصب برنامه',function(){install.click();});
-            var topBtn=document.getElementById('scrollTop');addTarget(topBtn,'بازگشت به بالا',function(){topBtn.click();});
+            slice(document.querySelectorAll('.fx-controls [data-fx]')).forEach(function(el){var k=el.getAttribute('data-fx');addTarget(el,k==='intro'?'ورود دوباره':(k==='drop'?'ایردراپ':'مینی‌مپ'),'action',function(){el.click();});});
+            var profile=document.querySelector('.fx-controls a[href="pubg-profile.html"]');addTarget(profile,'اکانت پابجی','action',function(){profile.click();});
+            var install=document.getElementById('appInstallBtn');if(install&&!install.hidden)addTarget(install,'نصب برنامه','action',function(){install.click();});
+            var topBtn=document.getElementById('scrollTop');addTarget(topBtn,'بازگشت به بالا','action',function(){topBtn.click();});
             if(!targets.length){radar.style.display='none';return;}
-            var current=-1,holdUntil=0,smooth=!calm,worldHeight=1800,topPad=70,bottomPad=90;
-            var xs=[50,25,75,35,65,50,24,76,38,62,50,25,75,40,60,50,30,70],nodes=[];
+            var xs=[50,25,75,35,65,50,24,76,38,62,50,25,75,40,60,50,30,70];
+            var iconSvg=[
+                '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>',
+                '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>',
+                '<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M10 8v6l5-3z"/>',
+                '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-4.9A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.1M12 11.5h.1M15.5 11.5h.1" stroke-width="2.6"/>',
+                '<path d="M12 21s-8-4.9-9.5-10C1.6 7.8 3.6 5 6.7 5c2 0 3.6 1.1 5.3 3.2C13.7 6.1 15.3 5 17.3 5c3.1 0 5.1 2.8 4.2 6C20 16.1 12 21 12 21Z"/>',
+                '<path d="m21.5 3.5-18.7 7.2 5.6 2.2 2.1 6.6 3.3-4 4.9 3.6z"/><path d="m8.4 12.9 13.1-9.4"/>'
+            ];
+            var genericIcon='<path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/>';
+            var docCenters=[];
             targets.forEach(function(t,i){
-                t.y=topPad+(targets.length===1?0:i*(worldHeight-topPad-bottomPad)/(targets.length-1));
-                var n=document.createElement('button');n.type='button';n.className='radar-map-node';n.style.left=xs[i%xs.length]+'%';n.style.top=t.y+'px';
-                n.innerHTML='<b>'+(i+1)+'</b><span></span>';n.querySelector('span').textContent=t.label;
-                n.setAttribute('aria-label',(t.action?'اجرای ':'رفتن به ')+t.label);
-                n.addEventListener('mouseenter',function(){caption(i);});n.addEventListener('focus',function(){caption(i);});
-                n.addEventListener('mouseleave',function(){caption(current);});n.addEventListener('blur',function(){caption(current);});
-                n.addEventListener('click',function(){go(i);});nodeBox.appendChild(n);nodes.push(n);
+                t.y=70+i*(worldHeight-140)/Math.max(1,targets.length-1);
+                var n=document.createElement('button');n.type='button';n.className='radar-map-node';
+                n.style.left=xs[i%xs.length]+'%';n.style.top=t.y+'px';
+                var socialIndex=socialCards.indexOf(t.el),path=socialIndex>=0?iconSvg[socialIndex]:genericIcon;
+                n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg><span></span>';
+                n.querySelector('span').textContent=t.kind==='social'?'سوشال مدیا':t.label;
+                if(t.kind==='social')n.setAttribute('data-social','true');
+                n.setAttribute('aria-label',t.kind==='social'?'سوشال مدیا: '+t.label:(t.action?'اجرای ':'رفتن به ')+t.label);
+                n.addEventListener('mouseenter',function(){caption(i);});
+                n.addEventListener('focus',function(){caption(i);});
+                n.addEventListener('mouseleave',function(){caption(current);});
+                n.addEventListener('blur',function(){caption(current);});
+                n.addEventListener('click',function(){go(i);});
+                nodeBox.appendChild(n);nodes.push(n);
+                t.el.addEventListener('mouseenter',function(){if(t.kind==='social'){hoverIndex=i;setCurrent(i);}});
+                t.el.addEventListener('focusin',function(){if(t.kind==='social'){hoverIndex=i;setCurrent(i);}});
+                t.el.addEventListener('mouseleave',function(){if(hoverIndex===i){hoverIndex=-1;syncToScroll();}});
+                t.el.addEventListener('focusout',function(){if(hoverIndex===i){hoverIndex=-1;syncToScroll();}});
             });
             world.style.height=worldHeight+'px';
             function caption(i){if(captionText)captionText.textContent=i>=0&&targets[i]?targets[i].label:'نقشه کامل سایت';}
-            function setCurrent(i){
-                current=i;nodes.forEach(function(n,k){n.classList.toggle('is-current',k===i);if(k===i)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current');});caption(i);
-                if(i>=0){var disc=radar.querySelector('.radar-disc'),scale=disc.clientWidth/156,offset=disc.clientHeight/2-targets[i].y*scale;world.style.transform='translate(-50%,'+offset+'px) scale('+scale+')';}
+            function setCurrent(i,immediate){
+                if(i<0||!targets[i])return;
+                current=i;
+                nodes.forEach(function(n,k){n.classList.toggle('is-current',k===i);if(k===i)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current');});
+                caption(i);
+                if(hoverIndex>=0&&!immediate){moveToY(targets[i].y);return;}
+                moveToY(targets[i].y);
+            }
+            function moveToY(y){
+                var disc=radar.querySelector('.radar-disc');if(!disc)return;
+                var scale=disc.clientWidth/156,offset=disc.clientHeight/2-y*scale;
+                world.style.transform='translate(-50%,'+offset+'px) scale('+scale+')';
             }
             function lockOn(el){if(!el)return;slice(el.querySelectorAll('.lockon')).forEach(remove);var box=document.createElement('div');box.className='lockon';box.setAttribute('aria-hidden','true');box.innerHTML='<i></i><i></i><i></i><i></i><b>TARGET LOCKED</b>';el.appendChild(box);setTimeout(function(){remove(box);},1200);}
-            function go(i){var t=targets[i];if(!t)return;if(t.action){t.action();setCurrent(i);holdUntil=now()+900;return;}t.el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'center'});if(t.el.classList.contains('social-card'))lockOn(t.el);holdUntil=now()+1100;setCurrent(i);}
-            function update(){if(now()<holdUntil)return;var vh=window.innerHeight,best=-1,bestDist=Infinity;targets.forEach(function(t,i){if(!t.el||!document.contains(t.el))return;var r=t.el.getBoundingClientRect();if(r.bottom<vh*.12||r.top>vh*.88)return;var d=Math.abs((r.top+r.bottom)/2-vh/2);if(d<bestDist){bestDist=d;best=i;}});if(best!==current)setCurrent(best);}
-            var ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;update();});}
+            function go(i){
+                var t=targets[i];if(!t)return;
+                if(t.action){t.action();setCurrent(i);return;}
+                t.el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'center'});
+                if(t.kind==='social')lockOn(t.el);
+            }
+            function syncToScroll(){
+                if(hoverIndex>=0)return;
+                var vh=window.innerHeight,center=(window.scrollY||window.pageYOffset)+vh/2;
+                var ordered=targets.filter(function(t){return !t.action;}).map(function(t){
+                    var r=t.el.getBoundingClientRect();return {target:t,docY:r.top+(window.scrollY||window.pageYOffset)+r.height/2};
+                }).sort(function(a,b){return a.docY-b.docY;});
+                if(!ordered.length)return;
+                var left=ordered[0],right=ordered[ordered.length-1];
+                for(var k=0;k<ordered.length-1;k++){if(center>=ordered[k].docY&&center<=ordered[k+1].docY){left=ordered[k];right=ordered[k+1];break;}}
+                var ratio=left===right?0:Math.max(0,Math.min(1,(center-left.docY)/Math.max(1,right.docY-left.docY)));
+                var mapY=left.target.y+(right.target.y-left.target.y)*ratio;
+                moveToY(mapY);
+                var best=ordered.reduce(function(prev,item){return Math.abs(item.docY-center)<Math.abs(prev.docY-center)?item:prev;},ordered[0]);
+                if(best&&targets.indexOf(best.target)!==current){
+                    current=targets.indexOf(best.target);
+                    nodes.forEach(function(n,k){n.classList.toggle('is-current',k===current);if(k===current)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current');});
+                    caption(current);
+                }
+            }
+            var ticking=false;
+            function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;syncToScroll();});}
             window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
             function setOpen(open){radar.setAttribute('data-open',open?'true':'false');toggle.setAttribute('aria-expanded',open?'true':'false');}
             var saved=store('radarOpen');setOpen(saved===null?window.innerWidth>=1200:saved==='1');
             function toggleRadar(){var open=radar.getAttribute('data-open')!=='true';setOpen(open);store('radarOpen',open?'1':'0');}
-            toggle.addEventListener('click',toggleRadar);api.toggleRadar=toggleRadar;update();
-            onIntroDone(function(){setTimeout(function(){radar.classList.add('is-ready');update();},120);});
+            toggle.addEventListener('click',toggleRadar);api.toggleRadar=toggleRadar;
+            syncToScroll();
+            onIntroDone(function(){setTimeout(function(){radar.classList.add('is-ready');syncToScroll();},120);});
         });
 
         /* ================= 3) SUPPLY DROP ================= */
