@@ -34,3 +34,12 @@ html[lang="en"] .footer-text strong {
 }
 
 html[lang="en"] .footer-text bdi[dir="ltr"]{direction:ltr!important;unicode-bidi:bidi-override!important;display:inline-block!important;white-space:nowrap!important;text-align:left!important}
+
+
+/* Keep the UniqueTaha loader direction identical on Persian and English pages. */
+.loader-wrapper {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  flex-direction: row !important;
+  text-align: center !important;
+}
