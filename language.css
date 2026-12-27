@@ -9,3 +9,7 @@ html[dir="ltr"] .ut-language-track{justify-content:flex-start}
 html[dir="ltr"] .info-section{text-align:left}
 html[dir="ltr"] .radar{direction:ltr}
 @media(max-width:600px){.ut-language-switch{top:10px;right:10px;padding:5px 8px;gap:6px}html[dir="ltr"] .ut-language-switch{left:10px;right:auto}}
+
+html[lang="en"] #about{display:none!important}
+html[lang="en"] #about-en{display:block!important;text-align:left!important}
+html[lang="en"] .faq-item{text-align:left}
