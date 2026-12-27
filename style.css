@@ -2099,3 +2099,141 @@
         html.fx-lite .particle, html.fx-lite .meteor { display: none; }
         html.fx-lite [class*="dropin-cloud"], html.fx-lite .dropin-streaks, html.fx-lite .dropin-wind { display: none; }
         html.fx-lite *, html.fx-lite *::before, html.fx-lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+
+/* =========================================================
+   ERANGEL WORLD MAP — continuous terrain, scroll-follow camera
+   ========================================================= */
+html, body { background: #334b39 !important; }
+body { isolation: isolate; }
+.stars, .nebula, .cursor-glow, .hp-bar, .compass, .killfeed,
+.particle, .meteor, .radar { display: none !important; }
+.erangel-map {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #536e4b;
+    background-image: url("erangel-map.svg");
+    background-repeat: no-repeat;
+    background-size: 100% 500vh;
+    background-position: center var(--map-y, 0%);
+    will-change: background-position;
+    filter: saturate(.88) contrast(1.04);
+}
+.erangel-map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,18,12,.35), transparent 22%, transparent 78%, rgba(7,18,12,.42)),
+      linear-gradient(90deg, rgba(5,14,10,.2), transparent 22%, transparent 78%, rgba(5,14,10,.2));
+}
+.player-marker {
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.85));
+}
+.player-marker__ring {
+    position: absolute;
+    inset: 1px;
+    border: 1px solid rgba(255,255,255,.82);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(15,30,20,.55), 0 0 18px rgba(255,255,255,.35);
+}
+.player-marker__arrow {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 19px solid #f4f1d8;
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 2px #1b2c20);
+}
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    justify-content: flex-start;
+    padding-top: clamp(86px, 13vh, 150px);
+    padding-bottom: clamp(70px, 12vh, 130px);
+}
+.header {
+    width: min(100%, 980px);
+    padding: 34px 28px;
+    margin-bottom: 54px;
+    border: 1px solid rgba(225,230,195,.24);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(15,30,22,.88), rgba(21,37,26,.78));
+    box-shadow: 0 18px 55px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
+    backdrop-filter: blur(9px);
+}
+.header .reticle { opacity: .09; }
+.header h1 { text-shadow: 0 3px 18px #000; }
+.header .subtitle { color: #d4d9ad; }
+.header .tagline { color: #e0e5d0; }
+.social-links {
+    max-width: 1050px;
+    gap: 24px;
+    scroll-margin-top: 18vh;
+}
+.social-card {
+    background: linear-gradient(145deg, rgba(25,42,30,.94), rgba(13,25,19,.91));
+    border-color: rgba(208,218,175,.27);
+    box-shadow: 0 14px 34px rgba(0,0,0,.28);
+    backdrop-filter: blur(8px);
+}
+.social-card::after {
+    background: linear-gradient(90deg, transparent, #d2c69b, transparent);
+}
+.social-card:hover {
+    border-color: rgba(222,220,177,.65);
+    box-shadow: 0 18px 38px rgba(0,0,0,.4);
+}
+.social-icon {
+    color: #e1d6a8;
+    background: rgba(151,160,111,.16);
+    border-color: rgba(214,211,169,.4);
+}
+.social-card:hover .social-icon { background: #697b51; color: #fff; box-shadow: 0 0 20px rgba(180,190,130,.3); }
+.social-card a, .vpn-link-btn { background: linear-gradient(135deg,#657c50,#344d38); border-color: rgba(226,227,189,.28); }
+.social-card a:hover, .vpn-link-btn:hover { box-shadow: 0 5px 18px rgba(30,55,35,.65); }
+.info-section {
+    background: linear-gradient(145deg, rgba(24,42,30,.94), rgba(12,24,18,.92));
+    border-color: rgba(205,215,173,.26);
+    border-inline-start-color: #b5b88b;
+    box-shadow: 0 14px 34px rgba(0,0,0,.3);
+    backdrop-filter: blur(8px);
+}
+.info-section h2 { color: #d5d5a5; }
+.info-section a { color: #d5d9ad; }
+.footer {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 70px;
+    border-top: 1px solid rgba(220,224,188,.28);
+    background: rgba(13,25,18,.82);
+    backdrop-filter: blur(8px);
+}
+.footer-text, .footer-text p { color: #d6ddcb; }
+.footer-hint { color: #c4cfb5; }
+.fx-controls .fx-btn { background: linear-gradient(135deg,#657c50,#344d38); border-color: rgba(226,227,189,.28); }
+@media (max-width: 700px) {
+    .erangel-map { background-size: auto 500vh; background-position: center var(--map-y, 0%); }
+    .container { padding-inline: 14px; padding-top: 84px; }
+    .header { padding: 26px 16px; margin-bottom: 34px; }
+    .social-links { gap: 15px; }
+    .player-marker { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+    .player-marker__arrow { border-left-width: 7px; border-right-width: 7px; border-bottom-width: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .erangel-map { will-change: auto; }
+}
