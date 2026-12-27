@@ -2116,8 +2116,8 @@ body { isolation: isolate; }
     background-color: #536e4b;
     background-image: url("erangel-map.svg");
     background-repeat: no-repeat;
-    background-size: 100% 500vh;
-    background-position: center var(--map-y, 0%);
+    background-size: max(100vw, 1500px) auto;
+    background-position: center top;
     will-change: background-position;
     filter: saturate(.88) contrast(1.04);
 }
@@ -2227,7 +2227,7 @@ body { isolation: isolate; }
 .footer-hint { color: #c4cfb5; }
 .fx-controls .fx-btn { background: linear-gradient(135deg,#657c50,#344d38); border-color: rgba(226,227,189,.28); }
 @media (max-width: 700px) {
-    .erangel-map { background-size: auto 500vh; background-position: center var(--map-y, 0%); }
+    .erangel-map { background-size: 1500px auto; background-position: center top; }
     .container { padding-inline: 14px; padding-top: 84px; }
     .header { padding: 26px 16px; margin-bottom: 34px; }
     .social-links { gap: 15px; }
