@@ -156,7 +156,7 @@
             var radar=document.getElementById('radar'),toggle=document.getElementById('radarToggle');
             var captionText=document.getElementById('radarCaptionText'),world=document.getElementById('radarWorld'),nodeBox=document.getElementById('radarMapNodes');
             if(!radar||!toggle||!world||!nodeBox)return;
-            var targets=[],nodes=[],current=-1,hoverIndex=-1,smooth=!calm,worldHeight=1800;
+            var targets=[],nodes=[],current=-1,hoverIndex=-1,smooth=!calm,worldHeight=520,worldWidth=420,lastMapY=null;
             function addTarget(el,label,kind,action){if(el&&targets.every(function(t){return t.el!==el;}))targets.push({el:el,label:label,kind:kind||'section',action:action||null});}
             addTarget(document.querySelector('.header'),'هدر و لایو');
             var socialCards=slice(document.querySelectorAll('.social-card'));
@@ -172,7 +172,7 @@
             var install=document.getElementById('appInstallBtn');if(install&&!install.hidden)addTarget(install,'نصب برنامه','action',function(){install.click();});
             var topBtn=document.getElementById('scrollTop');addTarget(topBtn,'بازگشت به بالا','action',function(){topBtn.click();});
             if(!targets.length){radar.style.display='none';return;}
-            var xs=[50,25,75,35,65,50,24,76,38,62,50,25,75,40,60,50,30,70];
+            var columns=4,rows=Math.ceil(targets.length/columns),xs=[15,38,62,85];
             var iconSvg=[
                 '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>',
                 '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>',
@@ -184,9 +184,11 @@
             var genericIcon='<path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/>';
             var docCenters=[];
             targets.forEach(function(t,i){
-                t.y=70+i*(worldHeight-140)/Math.max(1,targets.length-1);
+                var row=Math.floor(i/columns),col=i%columns,rowCount=Math.min(columns,targets.length-row*columns);
+                t.x=rowCount===1?50:(12+col*(76/(rowCount-1)));
+                t.y=55+row*(410/Math.max(1,rows-1));
                 var n=document.createElement('button');n.type='button';n.className='radar-map-node';
-                n.style.left=xs[i%xs.length]+'%';n.style.top=t.y+'px';
+                n.style.left=t.x+'%';n.style.top=t.y+'px';
                 var socialIndex=socialCards.indexOf(t.el),path=socialIndex>=0?iconSvg[socialIndex]:genericIcon;
                 n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg><span></span>';
                 n.querySelector('span').textContent=t.kind==='social'?'سوشال مدیا':t.label;
@@ -203,7 +205,7 @@
                 t.el.addEventListener('mouseleave',function(){if(hoverIndex===i){hoverIndex=-1;syncToScroll();}});
                 t.el.addEventListener('focusout',function(){if(hoverIndex===i){hoverIndex=-1;syncToScroll();}});
             });
-            world.style.height=worldHeight+'px';
+            world.style.width=worldWidth+'px';world.style.height=worldHeight+'px';
             function caption(i){if(captionText)captionText.textContent=i>=0&&targets[i]?targets[i].label:'نقشه کامل سایت';}
             function setCurrent(i,immediate){
                 if(i<0||!targets[i])return;
@@ -215,8 +217,15 @@
             }
             function moveToY(y){
                 var disc=radar.querySelector('.radar-disc');if(!disc)return;
-                var scale=disc.clientWidth/156,offset=disc.clientHeight/2-y*scale;
+                var expanded=radar.getAttribute('data-expanded')==='true';
+                var scale=expanded?Math.min((disc.clientWidth-24)/worldWidth,(disc.clientHeight-24)/worldHeight):disc.clientWidth/worldWidth;
+                var offset=expanded?(disc.clientHeight-worldHeight*scale)/2:disc.clientHeight/2-y*scale;
                 world.style.transform='translate(-50%,'+offset+'px) scale('+scale+')';
+                var player=radar.querySelector('.radar-player');
+                if(player&&lastMapY!==null&&Math.abs(y-lastMapY)>0.35){
+                    player.setAttribute('data-direction',y>lastMapY?'down':'up');
+                }
+                lastMapY=y;
             }
             function lockOn(el){if(!el)return;slice(el.querySelectorAll('.lockon')).forEach(remove);var box=document.createElement('div');box.className='lockon';box.setAttribute('aria-hidden','true');box.innerHTML='<i></i><i></i><i></i><i></i><b>TARGET LOCKED</b>';el.appendChild(box);setTimeout(function(){remove(box);},1200);}
             function go(i){
@@ -248,8 +257,16 @@
             function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;syncToScroll();});}
             window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
             function setOpen(open){radar.setAttribute('data-open',open?'true':'false');toggle.setAttribute('aria-expanded',open?'true':'false');}
+            var expand=document.getElementById('radarExpand');
             var saved=store('radarOpen');setOpen(saved===null?window.innerWidth>=1200:saved==='1');
             function toggleRadar(){var open=radar.getAttribute('data-open')!=='true';setOpen(open);store('radarOpen',open?'1':'0');}
+            function toggleExpanded(){
+                var expanded=radar.getAttribute('data-expanded')!=='true';
+                radar.setAttribute('data-expanded',expanded?'true':'false');
+                if(expand){expand.setAttribute('aria-pressed',expanded?'true':'false');expand.setAttribute('aria-label',expanded?'بازگشت به نقشه گرد':'بزرگ‌نمایی نقشه');expand.textContent=expanded?'▣':'□';}
+                requestAnimationFrame(function(){moveToY(targets[current>=0?current:0].y);});
+            }
+            if(expand)expand.addEventListener('click',toggleExpanded);
             toggle.addEventListener('click',toggleRadar);api.toggleRadar=toggleRadar;
             syncToScroll();
             onIntroDone(function(){setTimeout(function(){radar.classList.add('is-ready');syncToScroll();},120);});
