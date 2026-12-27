@@ -2192,3 +2192,18 @@
 }
 .radar[data-expanded="true"] .radar-sweep { border-radius: 12px; }
 .radar[data-expanded="false"] .radar-sweep { border-radius: 50%; }
+
+
+/* Show the actual platform name under every social icon on the minimap */
+.radar-map-node[data-social="true"] span {
+  font-size: 8px;
+  width: max-content;
+  max-width: 74px;
+  white-space: nowrap;
+  color: #fff;
+}
+.radar-map-node[data-social="true"] span::after { content: none !important; }
+@media (max-width: 600px) {
+  .radar-map-node[data-social="true"] span { font-size: 7px; }
+  .radar[data-expanded="true"] .radar-map-node[data-social="true"] span { font-size: 7px; }
+}
