@@ -153,72 +153,50 @@
 
         /* ================= 2) RADAR MINIMAP ================= */
         guard('radar', function () {
-            var radar = document.getElementById('radar');
-            if (!radar) { return; }
-            var toggle = document.getElementById('radarToggle');
-            var captionText = document.getElementById('radarCaptionText');
-            var pins = slice(radar.querySelectorAll('.radar-pin'));
-            var cards = slice(document.querySelectorAll('.social-card'));
-            if (!pins.length || pins.length !== cards.length) { radar.style.display = 'none'; return; }
-            var current = -1, holdUntil = 0;
-            var smooth = !calm;
-
-            pins.forEach(function (pin, i) {
-                var h = cards[i].querySelector('h2');
-                pin.setAttribute('aria-label', 'رفتن به ' + (h ? h.textContent.trim() : pin.getAttribute('data-label')));
-                pin.addEventListener('mouseenter', function () { caption(i); });
-                pin.addEventListener('focus', function () { caption(i); });
-                pin.addEventListener('mouseleave', function () { caption(current); });
-                pin.addEventListener('blur', function () { caption(current); });
-                pin.addEventListener('click', function () { go(i); });
+            var radar=document.getElementById('radar'), toggle=document.getElementById('radarToggle');
+            var captionText=document.getElementById('radarCaptionText'), world=document.getElementById('radarWorld'), nodeBox=document.getElementById('radarMapNodes');
+            if(!radar||!toggle||!world||!nodeBox)return;
+            var targets=[];
+            function addTarget(el,label,action){if(el&&targets.every(function(t){return t.el!==el;}))targets.push({el:el,label:label,action:action||null});}
+            addTarget(document.querySelector('.header'),'هدر و لایو');
+            slice(document.querySelectorAll('.social-card')).forEach(function(el){var h=el.querySelector('h2');addTarget(el,h?h.textContent.trim():'شبکه اجتماعی');});
+            addTarget(document.querySelector('.hotkey-hint'),'راهنمای میان‌برها');
+            addTarget(document.getElementById('about'),'درباره یونیک طاها');
+            addTarget(document.getElementById('about-en'),'About Unique Taha');
+            addTarget(document.getElementById('faq'),'سؤالات متداول');
+            addTarget(document.querySelector('.footer'),'فوتر و میان‌برها');
+            slice(document.querySelectorAll('.fx-btn')).forEach(function(el){var k=el.getAttribute('data-fx'),label=k==='intro'?'ورود دوباره':(k==='drop'?'ایردراپ':'نمایش مینی‌مپ');addTarget(el,label,function(){el.click();});});
+            var profile=document.querySelector('a[href="pubg-profile.html"]');addTarget(profile,'اکانت پابجی',function(){profile.click();});
+            var install=document.getElementById('appInstallBtn');if(install&&getComputedStyle(install).display!=='none')addTarget(install,'نصب برنامه',function(){install.click();});
+            var topBtn=document.getElementById('scrollTop');addTarget(topBtn,'بازگشت به بالا',function(){topBtn.click();});
+            if(!targets.length){radar.style.display='none';return;}
+            var current=-1,holdUntil=0,smooth=!calm,worldHeight=1800,topPad=70,bottomPad=90;
+            var xs=[50,25,75,35,65,50,24,76,38,62,50,25,75,40,60,50,30,70],nodes=[];
+            targets.forEach(function(t,i){
+                t.y=topPad+(targets.length===1?0:i*(worldHeight-topPad-bottomPad)/(targets.length-1));
+                var n=document.createElement('button');n.type='button';n.className='radar-map-node';n.style.left=xs[i%xs.length]+'%';n.style.top=t.y+'px';
+                n.innerHTML='<b>'+(i+1)+'</b><span></span>';n.querySelector('span').textContent=t.label;
+                n.setAttribute('aria-label',(t.action?'اجرای ':'رفتن به ')+t.label);
+                n.addEventListener('mouseenter',function(){caption(i);});n.addEventListener('focus',function(){caption(i);});
+                n.addEventListener('mouseleave',function(){caption(current);});n.addEventListener('blur',function(){caption(current);});
+                n.addEventListener('click',function(){go(i);});nodeBox.appendChild(n);nodes.push(n);
             });
-            function caption(i) { if (captionText) { captionText.textContent = i >= 0 ? pins[i].getAttribute('data-label') : 'نقشه سایت'; } }
-            function setCurrent(i) {
-                current = i;
-                pins.forEach(function (p, k) {
-                    p.classList.toggle('is-current', k === i);
-                    if (k === i) { p.setAttribute('aria-current', 'true'); } else { p.removeAttribute('aria-current'); }
-                });
-                caption(i);
+            world.style.height=worldHeight+'px';
+            function caption(i){if(captionText)captionText.textContent=i>=0&&targets[i]?targets[i].label:'نقشه کامل سایت';}
+            function setCurrent(i){
+                current=i;nodes.forEach(function(n,k){n.classList.toggle('is-current',k===i);if(k===i)n.setAttribute('aria-current','true');else n.removeAttribute('aria-current');});caption(i);
+                if(i>=0){var disc=radar.querySelector('.radar-disc'),scale=disc.clientWidth/156,offset=disc.clientHeight/2-targets[i].y*scale;world.style.transform='translate(-50%,'+offset+'px) scale('+scale+')';}
             }
-            function lockOn(card) {
-                slice(card.querySelectorAll('.lockon')).forEach(remove);
-                var box = document.createElement('div');
-                box.className = 'lockon';
-                box.setAttribute('aria-hidden', 'true');
-                box.innerHTML = '<i></i><i></i><i></i><i></i><b>TARGET LOCKED</b>';
-                card.appendChild(box);
-                setTimeout(function () { remove(box); }, 1200);
-            }
-            function go(i) {
-                cards[i].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
-                lockOn(cards[i]);
-                holdUntil = now() + 1100;
-                setCurrent(i);
-            }
-            function update() {
-                if (now() < holdUntil) { return; }
-                var vh = window.innerHeight, best = -1, bestDist = Infinity;
-                cards.forEach(function (card, i) {
-                    var r = card.getBoundingClientRect();
-                    if (r.bottom < vh * 0.15 || r.top > vh * 0.85) { return; }
-                    var d = Math.abs((r.top + r.bottom) / 2 - vh / 2);
-                    if (d < bestDist) { bestDist = d; best = i; }
-                });
-                if (best !== current) { setCurrent(best); }
-            }
-            var ticking = false;
-            function onScroll() { if (ticking) { return; } ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', onScroll);
-            function setOpen(open) { radar.setAttribute('data-open', open ? 'true' : 'false'); toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-            var saved = store('radarOpen');
-            setOpen(saved === null ? window.innerWidth >= 1200 : saved === '1');
-            function toggleRadar() { var open = radar.getAttribute('data-open') !== 'true'; setOpen(open); store('radarOpen', open ? '1' : '0'); }
-            toggle.addEventListener('click', toggleRadar);
-            api.toggleRadar = toggleRadar;
-            update();
-            onIntroDone(function () { setTimeout(function () { radar.classList.add('is-ready'); update(); }, 120); });
+            function lockOn(el){if(!el)return;slice(el.querySelectorAll('.lockon')).forEach(remove);var box=document.createElement('div');box.className='lockon';box.setAttribute('aria-hidden','true');box.innerHTML='<i></i><i></i><i></i><i></i><b>TARGET LOCKED</b>';el.appendChild(box);setTimeout(function(){remove(box);},1200);}
+            function go(i){var t=targets[i];if(!t)return;if(t.action){t.action();setCurrent(i);holdUntil=now()+900;return;}t.el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'center'});if(t.el.classList.contains('social-card'))lockOn(t.el);holdUntil=now()+1100;setCurrent(i);}
+            function update(){if(now()<holdUntil)return;var vh=window.innerHeight,best=-1,bestDist=Infinity;targets.forEach(function(t,i){if(!t.el||!document.contains(t.el))return;var r=t.el.getBoundingClientRect();if(r.bottom<vh*.12||r.top>vh*.88)return;var d=Math.abs((r.top+r.bottom)/2-vh/2);if(d<bestDist){bestDist=d;best=i;}});if(best!==current)setCurrent(best);}
+            var ticking=false;function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;update();});}
+            window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+            function setOpen(open){radar.setAttribute('data-open',open?'true':'false');toggle.setAttribute('aria-expanded',open?'true':'false');}
+            var saved=store('radarOpen');setOpen(saved===null?window.innerWidth>=1200:saved==='1');
+            function toggleRadar(){var open=radar.getAttribute('data-open')!=='true';setOpen(open);store('radarOpen',open?'1':'0');}
+            toggle.addEventListener('click',toggleRadar);api.toggleRadar=toggleRadar;update();
+            onIntroDone(function(){setTimeout(function(){radar.classList.add('is-ready');update();},120);});
         });
 
         /* ================= 3) SUPPLY DROP ================= */
