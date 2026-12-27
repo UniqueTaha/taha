@@ -191,7 +191,7 @@
                 n.style.left=t.x+'px';n.style.top=t.y+'px';
                 var socialIndex=socialCards.indexOf(t.el),path=socialIndex>=0?iconSvg[socialIndex]:genericIcon;
                 n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg><span></span>';
-                n.querySelector('span').textContent=t.kind==='social'?'سوشال مدیا':t.label;
+                n.querySelector('span').textContent=t.label;
                 if(t.kind==='social')n.setAttribute('data-social','true');
                 n.setAttribute('aria-label',t.kind==='social'?'سوشال مدیا: '+t.label:(t.action?'اجرای ':'رفتن به ')+t.label);
                 n.addEventListener('mouseenter',function(){caption(i);});
