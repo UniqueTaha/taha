@@ -3,16 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script>
-    (function(){var d=document.documentElement,q=location.search,rm=false,introTest=/[?&]intro\b/.test(q);
-    try{rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-    if(/[?&]fx=full\b/.test(q)){d.classList.add('fx-full')}else if(rm){d.classList.add('fx-calm')}
-    try{var n=navigator,c=n.connection||{},m=/[?&]lite(?:=([01]))?(?:&|$)/.exec(q);if(m?m[1]!=='0':((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=2)||c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))d.classList.add('fx-lite');if(!introTest&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))d.classList.add('no-intro')}catch(e){}
-    try{if(sessionStorage.getItem('introSeen')&&!introTest)d.classList.add('no-intro')}catch(e){}
-    try{if(!d.classList.contains('no-intro')&&!d.classList.contains('fx-calm')){['c130-front.webp','c130-side.webp','c130-rear34.webp'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=f;document.head.appendChild(l)})}}catch(e){}
-    setTimeout(function(){var e=document.getElementById('dropIn');if(e&&!window.__fxIntroStarted&&e.parentNode)e.parentNode.removeChild(e)},6000)})();
-    </script>
-    <noscript><style>.dropin{display:none!important}</style></noscript>
+    
     <title>یونیک طاها | Unique Taha — استریمر پابجی موبایل ایران | لایو در آپارات</title>
     <meta name="description" content="سایت رسمی یونیک طاها (UniqueTaha) استریمر پابجی موبایل در ایران؛ لایو استریم و ویدیوهای گیم‌پلی PUBG Mobile در آپارات و یوتیوب، لینک اینستاگرام، تلگرام و حمایت مالی. Official site of Unique Taha, Iranian PUBG Mobile streamer.">
     <meta name="keywords" content="یونیک طاها, یونیک تاها, UniqueTaha, Unique Taha, unique_taha, uniquetaha, استریمر پابجی, استریمر پابجی موبایل, لایو پابجی, استریم پابجی, پابجی موبایل ایران, PUBG Mobile Iran streamer, گیم پلی پابجی, هایلایت پابجی, آپارات یونیک طاها">
@@ -20,9 +11,9 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#000000">
     <link rel="preload" as="image" href="logo.webp" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=erangel-20261227">
+    <link rel="stylesheet" href="style.css?v=erangel-20261227b">
     <script src="app.js?v=e71be902" defer></script>
-    <script src="fx.js?v=erangel-20261227" defer></script>
+    <script src="fx.js?v=erangel-20261227b" defer></script>
     <script src="pwa.js?v=0ded139f" defer></script>
     <link rel="canonical" href="https://uniquetaha.ir/">
     <link rel="alternate" hreflang="fa" href="https://uniquetaha.ir/">
@@ -190,58 +181,6 @@
 </script>
 </head>
 <body>
-
-    <!-- Drop-in intro: plane -> free fall -> parachute -> landing -> shutters open. Decorative, skippable. -->
-    <div class="dropin" id="dropIn" role="presentation">
-        <div class="dropin-panel dropin-panel-a"></div>
-        <div class="dropin-panel dropin-panel-b"></div>
-        <div class="dropin-seam"></div>
-        <div class="dropin-stage" aria-hidden="true">
-            <div class="dropin-sky">
-                <div class="dropin-cloud dropin-cloud-a"></div>
-                <div class="dropin-cloud dropin-cloud-b"></div>
-                <div class="dropin-cloud dropin-cloud-c"></div>
-                <div class="dropin-streaks">
-                    <i style="left:5%;--d:.42s;--dl:-.10s"></i><i style="left:12%;--d:.31s;--dl:-.22s"></i><i style="left:19%;--d:.50s;--dl:-.05s"></i><i style="left:27%;--d:.36s;--dl:-.30s"></i>
-                    <i style="left:34%;--d:.46s;--dl:-.18s"></i><i style="left:42%;--d:.33s;--dl:-.12s"></i><i style="left:58%;--d:.44s;--dl:-.26s"></i><i style="left:66%;--d:.30s;--dl:-.08s"></i>
-                    <i style="left:73%;--d:.48s;--dl:-.34s"></i><i style="left:81%;--d:.35s;--dl:-.16s"></i><i style="left:89%;--d:.41s;--dl:-.02s"></i><i style="left:95%;--d:.38s;--dl:-.24s"></i>
-                </div>
-            </div>
-            <i class="dropin-clock" aria-hidden="true"></i>
-            <div class="dropin-air" aria-hidden="true">
-                <div class="dropin-craft" id="dropCraft">
-                    <img class="dropin-v-front" data-src="c130-front.webp" alt="" width="727" height="213" decoding="async">
-                    <div class="dropin-sidegrp">
-                        <span class="dropin-trail dropin-trail-a"></span><span class="dropin-trail dropin-trail-b"></span>
-                        <img class="dropin-v-side" data-src="c130-side.webp" alt="" width="1200" height="463" decoding="async">
-                        <i class="dropin-prop" style="left:62%"></i><i class="dropin-prop" style="left:69%"></i>
-                    </div>
-                    <img class="dropin-v-rear" data-src="c130-rear34.webp" alt="" width="727" height="221" decoding="async">
-                </div>
-            </div>
-            <div class="dropin-target">
-                <span class="dropin-zone"></span><span class="dropin-shock"></span><span class="dropin-shock dropin-shock-2"></span>
-            </div>
-            <div class="dropin-jumper">
-                <span class="dropin-wind"></span>
-                <div class="dropin-swing">
-                    <svg class="dropin-canopy" viewBox="0 0 170 112" focusable="false">
-                        <defs><linearGradient id="dropinChute" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5562"/><stop offset="1" stop-color="#9a0011"/></linearGradient></defs>
-                        <path d="M6 66C6 26 44 6 85 6s79 20 79 60q-10-9-20 0-10-9-20 0-10-9-20 0-10-9-20 0-10-9-20 0-10-9-20 0-10-9-20 0z" fill="url(#dropinChute)" stroke="#ffb21a" stroke-width="2"/>
-                        <path d="M85 6C66 14 52 34 47 66h38z" fill="rgba(255,255,255,.26)"/><path d="M85 6C104 14 118 34 123 66H85z" fill="rgba(0,0,0,.22)"/>
-                        <path d="M85 6V66M85 6C60 12 40 34 36 66M85 6c25 6 45 28 49 60" stroke="rgba(0,0,0,.35)" stroke-width="1.4" fill="none"/>
-                        <path d="M6 66L85 112M26 66L85 112M46 66L85 112M65 66L85 112M85 66V112M105 66L85 112M124 66L85 112M144 66L85 112M164 66L85 112" stroke="rgba(255,255,255,.55)" stroke-width="1" fill="none"/>
-                    </svg>
-                    <div class="dropin-badge"><img src="logo.webp" alt="" width="92" height="92" fetchpriority="high"></div>
-                </div>
-            </div>
-            <div class="dropin-dust"></div>
-            <div class="dropin-title"><b>Unique Taha</b><small>یونیک طاها</small></div>
-            <div class="dropin-hud"><span>ALT <b class="dropin-alt">0</b> M</span><span class="dropin-status">LANDED</span><span>ZONE 01</span></div>
-            <div class="dropin-flash"></div>
-        </div>
-        <button class="dropin-skip" id="dropSkip" type="button" aria-label="رد کردن انیمیشن ورود">رد کردن <kbd>Esc</kbd></button>
-    </div>
 
     <!-- Custom Cursor Glow -->
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
