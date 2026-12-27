@@ -13,3 +13,22 @@ html[dir="ltr"] .radar{direction:ltr}
 html[lang="en"] #about{display:none!important}
 html[lang="en"] #about-en{display:block!important;text-align:left!important}
 html[lang="en"] .faq-item{text-align:left}
+
+/* Keep Latin brand names readable inside English pages, regardless of inherited bidi rules. */
+html[lang="en"] .footer-text,
+html[lang="en"] .footer-text p,
+html[lang="en"] .footer-text strong,
+html[lang="en"] .footer-mark {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+html[lang="en"] .footer-text strong,
+html[lang="en"] .footer-mark {
+  display: inline-block;
+}
+html[lang="en"] .footer-text p {
+  text-align: center;
+}
+html[lang="en"] .footer-text strong {
+  white-space: nowrap;
+}
