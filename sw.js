@@ -1,13 +1,13 @@
 /* Unique Taha - service worker (offline support + installable app).
    Change VERSION whenever clients should replace their old cache. */
 'use strict';
-const VERSION = '2026-12-08-2af215bf';   // rewritten by bump-version.py
+const VERSION = '2026-12-27-language-system';   // rewritten by bump-version.py
 const CACHE = 'uniquetaha-' + VERSION;
 /* BUMP:ASSETS */
-const ASSETS = ['/style.css?v=6d3a8424', '/app.js?v=e71be902', '/fx.js?v=90748b70', '/pwa.js?v=0ded139f'];
+const ASSETS = ['/style.css?v=19289d87', '/app.js?v=e71be902', '/fx.js?v=88de5215', '/pwa.js?v=0ded139f', '/i18n.js?v=1', '/language.css?v=1'];
 /* /BUMP */
 // Only what the page needs to start offline. Big images (sprites, install icons) are cached the first time they are used.
-const CORE = ['/', '/index.html', '/site.webmanifest', '/logo.webp', '/favicon-32.png', '/app-icon.webp'].concat(ASSETS);
+const CORE = ['/', '/index.html', '/en/', '/pubg-profile.html', '/en/pubg-profile.html', '/site.webmanifest', '/logo.webp', '/favicon-32.png', '/app-icon.webp'].concat(ASSETS);
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
