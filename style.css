@@ -1906,17 +1906,27 @@
         @keyframes radarBlink { 50% { opacity: .3; } }
         .radar-body { display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .radar[data-open="false"] .radar-body { display: none; }
-        .radar-disc { position:relative; width:156px; height:156px; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 50% 50%,#536747 0%,#263a2c 58%,#101b19 100%); border:1px solid rgba(255,70,70,.7); box-shadow:0 0 28px rgba(255,31,45,.4),inset 0 0 24px rgba(0,0,0,.75); }
-        .radar-world { position:absolute; top:0; left:50%; width:300px; height:1800px; transform-origin:top center; will-change:transform; }
+        .radar-disc { position:relative; width:156px; height:156px; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 50% 50%,#45171b 0%,#210b0e 58%,#090507 100%); border:1px solid rgba(255,55,65,.78); box-shadow:0 0 28px rgba(255,31,45,.4),inset 0 0 24px rgba(0,0,0,.8); }
+        .radar-world { position:absolute; top:0; left:50%; width:300px; height:1800px; transform-origin:top center; will-change:transform; transition:transform .13s linear; }
         .radar-world svg { position:absolute; inset:0; width:100%; height:100%; }
         .radar-map-nodes { position:absolute; inset:0; }
-        .radar-map-node { position:absolute; display:flex; align-items:center; justify-content:center; width:38px; height:38px; margin:-19px 0 0 -19px; border:1px solid rgba(255,210,122,.9); border-radius:50%; color:#ffe3a0; background:rgba(13,22,17,.94); box-shadow:0 0 9px rgba(255,178,26,.55); font:700 11px/1 Tahoma,sans-serif; cursor:pointer; }
-        .radar-map-node span { position:absolute; top:100%; margin-top:2px; white-space:nowrap; font:700 9px/1.2 Tahoma,sans-serif; color:#fff2ce; text-shadow:0 1px 3px #000; }
-        .radar-map-node.is-current { background:#ff2a36; border-color:#fff; color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.3),0 0 16px #ff2a36; }
+        .radar-map-node { position:absolute; display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin:-17px 0 0 -17px; padding:0; border:1px solid rgba(255,85,85,.9); border-radius:50%; color:#ffd9d9; background:rgba(25,5,8,.96); box-shadow:0 0 9px rgba(255,35,48,.55); cursor:pointer; transition:background .2s,border-color .2s,box-shadow .2s,transform .2s; }
+        .radar-map-node svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .radar-map-node span { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:2px; white-space:nowrap; font:700 9px/1.2 Tahoma,sans-serif; color:#fff; text-shadow:0 1px 3px #000; }
+        .radar-map-node.is-current { background:#d71927; border-color:#fff; color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 17px #ff2436; transform:scale(1.13); }
         .radar-map-node:focus-visible { outline:2px solid #fff; outline-offset:2px; }
-        .radar-player { position:absolute; z-index:4; left:50%; top:50%; width:30px; height:30px; margin:-15px; border:2px solid #fff; border-radius:50%; background:rgba(255,42,54,.9); box-shadow:0 0 0 5px rgba(255,42,54,.2),0 0 15px #ff2a36; display:grid; place-items:center; }
+        .radar-player { position:absolute; z-index:4; left:50%; top:50%; width:30px; height:30px; margin:-15px; border:2px solid #fff; border-radius:50%; background:rgba(215,25,39,.96); box-shadow:0 0 0 5px rgba(255,42,54,.2),0 0 15px #ff2a36; display:grid; place-items:center; }
         .radar-player span { width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid #fff; }
         .radar-player b { position:absolute; top:30px; color:#fff; font:700 8px/1 'Courier New',monospace; text-shadow:0 1px 3px #000; }
+        @media (max-width:600px) {
+            .radar { right:12px; bottom:16px; }
+            .radar-disc { width:128px; height:128px; }
+            .radar-map-node { width:32px; height:32px; margin:-16px 0 0 -16px; }
+            .radar-map-node span { font-size:8px; }
+            .radar-map-node[data-social="true"] span { font-size:0; }
+            .radar-map-node[data-social="true"] span::after { content:"سوشال مدیا"; font:700 8px/1.2 Tahoma,sans-serif; }
+            .radar-caption { min-width:128px; }
+        }
         .radar-sweep {
             position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
             background: conic-gradient(from 0deg, rgba(255, 60, 60, 0) 0deg, rgba(255, 60, 60, 0) 276deg, rgba(255, 70, 70, .4) 352deg, rgba(255, 210, 200, .75) 360deg);
