@@ -274,8 +274,8 @@
                 if(expand){expand.setAttribute('aria-pressed',expanded?'true':'false');expand.setAttribute('aria-label',expanded?'بازگشت به نقشه گرد':'بزرگ‌نمایی نقشه');expand.textContent=expanded?'▣':'□';}
                 requestAnimationFrame(function(){moveToY(targets[current>=0?current:0].y);});
             }
-            if(expand)expand.addEventListener('click',toggleExpanded);
-            toggle.addEventListener('click',toggleRadar);api.toggleRadar=toggleRadar;
+            if(expand)expand.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();toggleExpanded();});
+            toggle.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();toggleRadar();});api.toggleRadar=toggleRadar;
             syncToScroll();
             onIntroDone(function(){setTimeout(function(){radar.classList.add('is-ready');syncToScroll();},120);});
         });
