@@ -160,9 +160,7 @@
             function updateMap() {
                 ticking = false;
                 var doc = document.documentElement;
-                var max = Math.max(1, doc.scrollHeight - window.innerHeight);
-                var progress = Math.min(1, Math.max(0, window.scrollY / max));
-                map.style.setProperty('--map-y', (progress * 100).toFixed(3) + '%');
+                map.style.backgroundPositionY = (-window.scrollY).toFixed(1) + 'px';
             }
             function onScroll() {
                 if (ticking) return;
