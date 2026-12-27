@@ -2141,3 +2141,18 @@
             .radar[data-expanded="true"] .radar-disc { width:min(280px,calc(100vw - 24px)); height:min(280px,calc(100vw - 24px)); }
             .radar[data-expanded="true"] .radar-map-node span { font-size:7px; }
         }
+
+/* Minimap redesign: compact player-centred radar + square connected overview */
+.radar-world{width:420px;height:420px;transform-origin:center center;transition:transform .22s ease-out}
+.radar-world svg{width:100%;height:100%;preserveAspectRatio:none}
+.radar-map-nodes{width:100%;height:100%}
+.radar-map-node{left:0;top:0}
+.radar-route-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.radar-map-node{z-index:1}
+.radar[data-expanded="true"] .radar-disc{width:min(340px,calc(100vw - 32px));height:min(340px,calc(100vw - 32px));border-radius:12px}
+.radar[data-expanded="true"] .radar-world{transform-origin:center center}
+.radar[data-expanded="true"] .radar-map-node span{font-size:8px}
+@media(max-width:600px){
+ .radar[data-expanded="true"] .radar-disc{width:min(300px,calc(100vw - 24px));height:min(300px,calc(100vw - 24px))}
+ .radar[data-expanded="true"] .radar-map-node span{font-size:7px}
+}
