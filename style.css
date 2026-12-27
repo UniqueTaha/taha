@@ -2177,3 +2177,18 @@
   user-select: none;
 }
 .radar-map-node span { pointer-events: none; }
+
+
+/* Approved tactical terrain treatment — minimap only */
+.radar-disc {
+  background: #171318;
+  box-shadow: 0 0 28px rgba(255,31,45,.34), inset 0 0 0 1px rgba(255,90,96,.16);
+}
+.radar-world { background: #171318; }
+.radar-world > svg { display:block; }
+.radar[data-expanded="true"] .radar-disc {
+  border-radius: 12px;
+  box-shadow: 0 0 32px rgba(255,31,45,.38), inset 0 0 0 1px rgba(255,90,96,.2);
+}
+.radar[data-expanded="true"] .radar-sweep { border-radius: 12px; }
+.radar[data-expanded="false"] .radar-sweep { border-radius: 50%; }
