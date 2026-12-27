@@ -449,26 +449,17 @@
     <aside class="radar" id="radar" data-open="true" aria-label="مینی‌مپ، رفتن به کارت‌ها">
         <button class="radar-toggle" id="radarToggle" type="button" aria-expanded="true" aria-controls="radarBody" aria-label="نمایش یا پنهان کردن مینی‌مپ"><span class="radar-live" aria-hidden="true"></span><span>MAP</span><kbd aria-hidden="true">M</kbd></button>
         <div class="radar-body" id="radarBody">
-            <div class="radar-disc">
-                <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                    <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,70,70,.28)" stroke-width=".6"/>
-                    <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,70,70,.24)" stroke-width=".5"/>
-                    <circle cx="50" cy="50" r="16" fill="none" stroke="rgba(255,70,70,.22)" stroke-width=".5"/>
-                    <path d="M50 4V96M4 50H96" stroke="rgba(255,70,70,.2)" stroke-width=".4"/>
-                    <path d="M16 16L84 84M84 16L16 84" stroke="rgba(255,70,70,.1)" stroke-width=".3"/>
-                    <path d="M18 40C22 22 40 14 58 17C78 20 86 34 82 54C79 72 62 84 44 82C26 80 14 60 18 40Z" fill="rgba(255,60,60,.07)" stroke="rgba(255,178,26,.35)" stroke-width=".6"/>
-                    <ellipse cx="60" cy="52" rx="9" ry="5" fill="rgba(90,150,255,.16)" stroke="rgba(130,175,255,.4)" stroke-width=".4"/>
-                    <path d="M73 32L50 28L27 32L27 68L50 72L73 68Z" fill="none" stroke="rgba(255,178,26,.4)" stroke-width=".7" stroke-dasharray="2 2"/>
-                    <path d="M50 2v4M98 50h-4M50 98v-4M2 50h4" stroke="rgba(255,210,122,.7)" stroke-width="1"/>
-                    <text x="50" y="12" text-anchor="middle" font-family="Courier New, monospace" font-size="6" font-weight="700" fill="rgba(255,210,122,.85)">N</text>
-                </svg>
-                <div class="radar-sweep" aria-hidden="true"></div>
-                <button class="radar-pin" type="button" data-i="0" data-label="اینستاگرام" style="left:73%;top:32%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">1</span></button>
-                <button class="radar-pin" type="button" data-i="1" data-label="یوتیوب" style="left:50%;top:28%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">2</span></button>
-                <button class="radar-pin" type="button" data-i="2" data-label="آپارات" style="left:27%;top:32%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">3</span></button>
-                <button class="radar-pin" type="button" data-i="3" data-label="روبیکا" style="left:73%;top:68%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">4</span></button>
-                <button class="radar-pin" type="button" data-i="4" data-label="حمایت مالی" style="left:50%;top:72%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">5</span></button>
-                <button class="radar-pin" type="button" data-i="5" data-label="تلگرام" style="left:27%;top:68%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">6</span></button>
+            <div class="radar-disc" aria-label="نقشه کامل سایت">
+                <div class="radar-world" id="radarWorld" aria-hidden="true">
+                    <svg viewBox="0 0 300 1800" preserveAspectRatio="none" focusable="false">
+                        <defs><linearGradient id="radarLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#344b35"/><stop offset=".5" stop-color="#263c2d"/><stop offset="1" stop-color="#1c3028"/></linearGradient><pattern id="radarGrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#9ab58a" stroke-opacity=".12"/></pattern></defs>
+                        <rect width="300" height="1800" fill="url(#radarLand)"/><rect width="300" height="1800" fill="url(#radarGrid)"/>
+                        <g fill="#466044" opacity=".85"><path d="M0 0H300V210Q240 260 180 220T0 250Z"/><path d="M0 430Q65 380 120 450T300 410V700H0Z"/><path d="M0 900Q80 840 145 920T300 870V1120H0Z"/><path d="M0 1330Q70 1270 150 1340T300 1300V1800H0Z"/></g>
+                        <g fill="#182b20" opacity=".9"><circle cx="32" cy="75" r="20"/><circle cx="75" cy="135" r="24"/><circle cx="250" cy="95" r="28"/><circle cx="210" cy="185" r="22"/><circle cx="35" cy="500" r="25"/><circle cx="260" cy="560" r="30"/><circle cx="85" cy="640" r="22"/><circle cx="235" cy="760" r="25"/><circle cx="35" cy="980" r="28"/><circle cx="260" cy="1040" r="24"/><circle cx="85" cy="1190" r="28"/><circle cx="245" cy="1400" r="30"/><circle cx="42" cy="1510" r="24"/><circle cx="260" cy="1650" r="28"/><circle cx="100" cy="1730" r="23"/></g>
+                        <path d="M-20 280C80 330 220 260 320 360M-20 820C80 760 190 870 320 790M-20 1240C90 1180 210 1290 320 1200M-20 1580C90 1510 210 1630 320 1540" fill="none" stroke="#b6a77b" stroke-width="24" opacity=".65"/><path d="M-20 280C80 330 220 260 320 360M-20 820C80 760 190 870 320 790M-20 1240C90 1180 210 1290 320 1200M-20 1580C90 1510 210 1630 320 1540" fill="none" stroke="#e0d2a0" stroke-width="1.5" stroke-dasharray="8 9"/>
+                        <g fill="#9a8d70" stroke="#d0c29b" stroke-width="2"><rect x="28" y="365" width="38" height="26" rx="3"/><rect x="230" y="455" width="42" height="30" rx="3"/><rect x="110" y="720" width="44" height="30" rx="3"/><rect x="30" y="1080" width="42" height="30" rx="3"/><rect x="210" y="1450" width="48" height="32" rx="3"/><rect x="105" y="1660" width="42" height="30" rx="3"/></g>
+                    </svg><div class="radar-map-nodes" id="radarMapNodes"></div>
+                </div><div class="radar-player" aria-hidden="true"><span></span><b>YOU</b></div><div class="radar-sweep" aria-hidden="true"></div>
             </div>
             <div class="radar-caption" id="radarCaption"><i aria-hidden="true">▶</i><span id="radarCaptionText">نقشه سایت</span></div>
         </div>
