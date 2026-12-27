@@ -156,7 +156,7 @@
             var radar=document.getElementById('radar'),toggle=document.getElementById('radarToggle');
             var captionText=document.getElementById('radarCaptionText'),world=document.getElementById('radarWorld'),nodeBox=document.getElementById('radarMapNodes');
             if(!radar||!toggle||!world||!nodeBox)return;
-            var targets=[],nodes=[],current=-1,hoverIndex=-1,smooth=!calm,worldHeight=520,worldWidth=420,lastMapY=null;
+            var targets=[],nodes=[],current=-1,hoverIndex=-1,smooth=!calm,worldHeight=420,worldWidth=420,lastMapY=null;
             function addTarget(el,label,kind,action){if(el&&targets.every(function(t){return t.el!==el;}))targets.push({el:el,label:label,kind:kind||'section',action:action||null});}
             addTarget(document.querySelector('.header'),'هدر و لایو');
             var socialCards=slice(document.querySelectorAll('.social-card'));
@@ -185,10 +185,10 @@
             var docCenters=[];
             targets.forEach(function(t,i){
                 var row=Math.floor(i/columns),col=i%columns,rowCount=Math.min(columns,targets.length-row*columns);
-                t.x=rowCount===1?50:(12+col*(76/(rowCount-1)));
-                t.y=55+row*(410/Math.max(1,rows-1));
+                t.x=rowCount===1?210:(42+col*(336/(rowCount-1)));
+                t.y=rows===1?210:(38+row*(344/Math.max(1,rows-1)));
                 var n=document.createElement('button');n.type='button';n.className='radar-map-node';
-                n.style.left=t.x+'%';n.style.top=t.y+'px';
+                n.style.left=t.x+'px';n.style.top=t.y+'px';
                 var socialIndex=socialCards.indexOf(t.el),path=socialIndex>=0?iconSvg[socialIndex]:genericIcon;
                 n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg><span></span>';
                 n.querySelector('span').textContent=t.kind==='social'?'سوشال مدیا':t.label;
@@ -206,6 +206,12 @@
                 t.el.addEventListener('focusout',function(){if(hoverIndex===i){hoverIndex=-1;syncToScroll();}});
             });
             world.style.width=worldWidth+'px';world.style.height=worldHeight+'px';
+            var routeSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+            routeSvg.setAttribute('viewBox','0 0 420 420');routeSvg.setAttribute('class','radar-route-lines');routeSvg.setAttribute('aria-hidden','true');
+            var routePath=document.createElementNS('http://www.w3.org/2000/svg','path');
+            routePath.setAttribute('d',targets.map(function(t,i){return (i?'L':'M')+t.x+' '+t.y;}).join(' '));
+            routePath.setAttribute('fill','none');routePath.setAttribute('stroke','#ff3545');routePath.setAttribute('stroke-width','2.5');routePath.setAttribute('stroke-linecap','round');routePath.setAttribute('stroke-linejoin','round');routePath.setAttribute('stroke-dasharray','5 7');
+            routeSvg.appendChild(routePath);nodeBox.insertBefore(routeSvg,nodeBox.firstChild);
             function caption(i){if(captionText)captionText.textContent=i>=0&&targets[i]?targets[i].label:'نقشه کامل سایت';}
             function setCurrent(i,immediate){
                 if(i<0||!targets[i])return;
@@ -218,9 +224,11 @@
             function moveToY(y){
                 var disc=radar.querySelector('.radar-disc');if(!disc)return;
                 var expanded=radar.getAttribute('data-expanded')==='true';
-                var scale=expanded?Math.min((disc.clientWidth-24)/worldWidth,(disc.clientHeight-24)/worldHeight):disc.clientWidth/worldWidth;
+                var scale=expanded?Math.min((disc.clientWidth-28)/worldWidth,(disc.clientHeight-28)/worldHeight):Math.max(0.78,Math.min(1.05,(disc.clientWidth-8)/150));
+                var active=targets[current>=0?current:0],x=active?active.x:worldWidth/2;
+                var dx=expanded?0:(worldWidth/2-x)*scale;
                 var offset=expanded?(disc.clientHeight-worldHeight*scale)/2:disc.clientHeight/2-y*scale;
-                world.style.transform='translate(-50%,'+offset+'px) scale('+scale+')';
+                world.style.transform='translate(calc(-50% + '+dx+'px),'+offset+'px) scale('+scale+')';
                 var player=radar.querySelector('.radar-player');
                 if(player&&lastMapY!==null&&Math.abs(y-lastMapY)>0.35){
                     player.setAttribute('data-direction',y>lastMapY?'down':'up');
