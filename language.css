@@ -1,10 +1,10 @@
 /* Minimal bilingual switch. Existing red/black theme remains unchanged. */
 .ut-language-switch{position:fixed;top:16px;right:18px;z-index:10050;display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(255,55,65,.55);border-radius:999px;background:rgba(8,3,5,.9);color:#fff;box-shadow:0 0 18px rgba(229,0,15,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:700 11px/1 'Segoe UI',Tahoma,sans-serif;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
 .ut-language-switch:hover{border-color:#ff5963;box-shadow:0 0 22px rgba(255,35,50,.4);transform:translateY(-1px)}
-.ut-language-track{width:34px;height:18px;border-radius:20px;background:#3a1116;border:1px solid rgba(255,70,80,.55);padding:2px;display:flex;align-items:center;justify-content:flex-end;transition:all .28s}
-.ut-language-knob{width:12px;height:12px;border-radius:50%;background:#ff3341;box-shadow:0 0 8px rgba(255,45,60,.8);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.ut-language-track{width:34px;height:18px;border-radius:20px;background:#3a1116;border:1px solid rgba(255,70,80,.55);padding:2px;display:flex;align-items:center;justify-content:flex-end}
+.ut-language-knob{width:12px;height:12px;border-radius:50%;background:#ff3341;box-shadow:0 0 8px rgba(255,45,60,.8);transform:translateX(0);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 html[dir="ltr"] .ut-language-switch{right:auto;left:18px}
-html[dir="ltr"] .ut-language-track{justify-content:flex-start}
+html[dir="ltr"] .ut-language-knob{transform:translateX(-14px)}
 .ut-language-label{min-width:17px;text-align:center;letter-spacing:.5px}
 html[dir="ltr"] .info-section{text-align:left}
 html[dir="ltr"] .radar{direction:ltr}
