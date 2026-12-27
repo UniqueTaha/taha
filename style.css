@@ -2156,3 +2156,8 @@
  .radar[data-expanded="true"] .radar-disc{width:min(300px,calc(100vw - 24px));height:min(300px,calc(100vw - 24px))}
  .radar[data-expanded="true"] .radar-map-node span{font-size:7px}
 }
+
+
+/* Minimap behavior refinement: hide player in overview and expand control when closed */
+.radar[data-expanded="true"] .radar-player { display:none !important; }
+.radar[data-open="false"] .radar-expand { display:none !important; }
