@@ -1,10 +1,10 @@
 /* Unique Taha - service worker (offline support + installable app).
    Change VERSION whenever clients should replace their old cache. */
 'use strict';
-const VERSION = '2026-12-27-erangel-map-b';   // rewritten by bump-version.py
+const VERSION = '2026-12-08-2af215bf';   // rewritten by bump-version.py
 const CACHE = 'uniquetaha-' + VERSION;
 /* BUMP:ASSETS */
-const ASSETS = ['/style.css?v=erangel-20261227b', '/app.js?v=e71be902', '/fx.js?v=erangel-20261227b', '/pwa.js?v=0ded139f', '/erangel-map.svg'];
+const ASSETS = ['/style.css?v=6d3a8424', '/app.js?v=e71be902', '/fx.js?v=90748b70', '/pwa.js?v=0ded139f'];
 /* /BUMP */
 // Only what the page needs to start offline. Big images (sprites, install icons) are cached the first time they are used.
 const CORE = ['/', '/index.html', '/site.webmanifest', '/logo.webp', '/favicon-32.png', '/app-icon.webp'].concat(ASSETS);
