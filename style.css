@@ -2161,3 +2161,19 @@
 /* Minimap behavior refinement: hide player in overview and expand control when closed */
 .radar[data-expanded="true"] .radar-player { display:none !important; }
 .radar[data-open="false"] .radar-expand { display:none !important; }
+
+
+/* Minimap controls: prevent accidental text selection and make child text click through */
+.radar-controls,
+.radar-controls button,
+.radar-controls button * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.radar-controls button > * { pointer-events: none; }
+.radar-map-node,
+.radar-map-node * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.radar-map-node span { pointer-events: none; }
