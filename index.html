@@ -20,9 +20,9 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#000000">
     <link rel="preload" as="image" href="logo.webp" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=6d3a8424">
+    <link rel="stylesheet" href="style.css?v=erangel-20261227">
     <script src="app.js?v=e71be902" defer></script>
-    <script src="fx.js?v=90748b70" defer></script>
+    <script src="fx.js?v=erangel-20261227" defer></script>
     <script src="pwa.js?v=0ded139f" defer></script>
     <link rel="canonical" href="https://uniquetaha.ir/">
     <link rel="alternate" hreflang="fa" href="https://uniquetaha.ir/">
@@ -254,7 +254,9 @@
     <div class="stars" id="stars" aria-hidden="true"></div>
     <div class="nebula" aria-hidden="true"></div>
 
-    <main class="container">
+    <div class="erangel-map" aria-hidden="true"></div>
+<div class="player-marker" aria-hidden="true"><span class="player-marker__ring"></span><span class="player-marker__arrow"></span></div>
+<main class="container">
         <header class="header">
             <svg class="reticle" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="170" stroke-dasharray="4 10"/><path d="M200 8v64M200 328v64M8 200h64M328 200h64"/></svg>
             <h1><img class="site-logo" src="logo.webp" alt="لوگوی یونیک طاها" width="96" height="96" fetchpriority="high"><span class="site-title"><span class="site-name">Unique Taha</span><span class="site-name-fa" lang="fa"></span></span></h1>
@@ -431,11 +433,8 @@
             <div class="footer-content">
                 <div class="footer-text">
                     <p>© 2026 <strong>Unique Taha</strong> | یونیک طاها — استریمر پابجی موبایل </p>
-                    <p class="footer-hint" aria-hidden="true">میان‌بر: <kbd>1</kbd>–<kbd>6</kbd> کارت‌ها · <kbd>M</kbd> مینی‌مپ · <kbd>D</kbd> ایردراپ · <kbd>I</kbd> ورود دوباره</p>
+                    <p class="footer-hint" aria-hidden="true">برای حرکت در نقشه، صفحه را به بالا یا پایین اسکرول کنید.</p>
                     <div class="fx-controls">
-                        <button type="button" class="fx-btn" data-fx="intro">▶ ورود دوباره</button>
-                        <button type="button" class="fx-btn" data-fx="drop">▼ ایردراپ</button>
-                        <button type="button" class="fx-btn" data-fx="radar">◎ مینی‌مپ</button>
                         <a class="fx-btn" href="pubg-profile.html" target="_blank" rel="noopener noreferrer">🎮 نمایش اکانت پابجی</a>
                         <button type="button" class="fx-btn" id="appInstallBtn" data-app="install" hidden>⬇ افزودن به صفحهٔ اصلی</button>
                     </div>
@@ -445,34 +444,7 @@
     </main>
 
     <!-- Scroll to Top Button -->
-    <!-- Radar minimap: one pin per card (same layout as the cards). Click a pin = jump to that card. -->
-    <aside class="radar" id="radar" data-open="true" aria-label="مینی‌مپ، رفتن به کارت‌ها">
-        <button class="radar-toggle" id="radarToggle" type="button" aria-expanded="true" aria-controls="radarBody" aria-label="نمایش یا پنهان کردن مینی‌مپ"><span class="radar-live" aria-hidden="true"></span><span>MAP</span><kbd aria-hidden="true">M</kbd></button>
-        <div class="radar-body" id="radarBody">
-            <div class="radar-disc">
-                <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                    <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,70,70,.28)" stroke-width=".6"/>
-                    <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,70,70,.24)" stroke-width=".5"/>
-                    <circle cx="50" cy="50" r="16" fill="none" stroke="rgba(255,70,70,.22)" stroke-width=".5"/>
-                    <path d="M50 4V96M4 50H96" stroke="rgba(255,70,70,.2)" stroke-width=".4"/>
-                    <path d="M16 16L84 84M84 16L16 84" stroke="rgba(255,70,70,.1)" stroke-width=".3"/>
-                    <path d="M18 40C22 22 40 14 58 17C78 20 86 34 82 54C79 72 62 84 44 82C26 80 14 60 18 40Z" fill="rgba(255,60,60,.07)" stroke="rgba(255,178,26,.35)" stroke-width=".6"/>
-                    <ellipse cx="60" cy="52" rx="9" ry="5" fill="rgba(90,150,255,.16)" stroke="rgba(130,175,255,.4)" stroke-width=".4"/>
-                    <path d="M73 32L50 28L27 32L27 68L50 72L73 68Z" fill="none" stroke="rgba(255,178,26,.4)" stroke-width=".7" stroke-dasharray="2 2"/>
-                    <path d="M50 2v4M98 50h-4M50 98v-4M2 50h4" stroke="rgba(255,210,122,.7)" stroke-width="1"/>
-                    <text x="50" y="12" text-anchor="middle" font-family="Courier New, monospace" font-size="6" font-weight="700" fill="rgba(255,210,122,.85)">N</text>
-                </svg>
-                <div class="radar-sweep" aria-hidden="true"></div>
-                <button class="radar-pin" type="button" data-i="0" data-label="اینستاگرام" style="left:73%;top:32%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">1</span></button>
-                <button class="radar-pin" type="button" data-i="1" data-label="یوتیوب" style="left:50%;top:28%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">2</span></button>
-                <button class="radar-pin" type="button" data-i="2" data-label="آپارات" style="left:27%;top:32%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">3</span></button>
-                <button class="radar-pin" type="button" data-i="3" data-label="روبیکا" style="left:73%;top:68%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">4</span></button>
-                <button class="radar-pin" type="button" data-i="4" data-label="حمایت مالی" style="left:50%;top:72%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">5</span></button>
-                <button class="radar-pin" type="button" data-i="5" data-label="تلگرام" style="left:27%;top:68%"><span class="radar-pin-ring"></span><span class="radar-pin-core" aria-hidden="true">6</span></button>
-            </div>
-            <div class="radar-caption" id="radarCaption"><i aria-hidden="true">▶</i><span id="radarCaptionText">نقشه سایت</span></div>
-        </div>
-    </aside>
+    
 
     <button class="scroll-top" id="scrollTop" aria-label="بازگشت به بالا">↑</button>
 
