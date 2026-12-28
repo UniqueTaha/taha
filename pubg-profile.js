@@ -60,7 +60,12 @@
     function bindCopy(button) {
         var row = button.closest('.data-row');
         var text = button.querySelector('.copy-text');
-        var label = button.getAttribute('data-label') || '';
+        var isEnglish = document.documentElement.lang.toLowerCase().indexOf('en') === 0;
+        function getLabel() {
+            if (!isEnglish) return button.getAttribute('data-label') || '';
+            return row && row.getAttribute('data-kind') === 'id' ? 'Player ID' : 'In-game name';
+        }
+        function word(persian, english) { return isEnglish ? english : persian; }
         var value = button.getAttribute('data-copy') || '';
         var targetId = button.getAttribute('data-target');
         var resetTimer = null;
@@ -70,7 +75,7 @@
             button.disabled = false;
             button.removeAttribute('aria-busy');
             if (row) { row.classList.remove('is-copied', 'is-failed'); }
-            if (text) { text.textContent = 'کپی'; }
+            if (text) { text.textContent = word('کپی', 'Copy'); }
         }
         function ripple(event) {
             var box = button.getBoundingClientRect();
@@ -91,16 +96,16 @@
             var shown = '\u2068' + value + '\u2069';        // keeps Latin text in the right order inside a Persian sentence
             copyText(value).then(function () {
                 button.setAttribute('data-state', 'success');
-                if (text) { text.textContent = 'کپی شد'; }
+                if (text) { text.textContent = word('کپی شد', 'Copied'); }
                 if (row) { row.classList.remove('is-failed'); row.classList.add('is-copied'); }
-                showFeedback('success', label + ' کپی شد: ' + shown);
+                showFeedback('success', isEnglish ? getLabel() + ' copied: ' + value : getLabel() + ' کپی شد: ' + shown);
                 if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) { /* not supported */ } }
             }, function () {
                 button.setAttribute('data-state', 'error');
-                if (text) { text.textContent = 'دوباره'; }
+                if (text) { text.textContent = word('دوباره', 'Try Again'); }
                 if (row) { row.classList.remove('is-copied'); row.classList.add('is-failed'); }
                 if (targetId) { selectValue(targetId); }
-                showFeedback('error', 'کپی نشد. مقدار انتخاب شد؛ آن را نگه دار یا Ctrl+C بزن، یا دوباره امتحان کن.');
+                showFeedback('error', word('کپی نشد. مقدار انتخاب شد؛ آن را نگه دار یا Ctrl+C بزن، یا دوباره امتحان کن.', 'Copy failed. The value is selected; hold it or press Ctrl+C, then try again.'));
             }).then(function () {
                 button.removeAttribute('aria-busy');
                 resetTimer = window.setTimeout(reset, 2400);
