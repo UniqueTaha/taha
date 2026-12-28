@@ -88,14 +88,13 @@
         const cancelBtn = document.getElementById('cancelBtn');
         const vpnButtons = document.querySelectorAll('.vpn-link-btn');
 
-        // If the Cloudflare Worker cannot reach Aparat, the browser and fresh same-origin JSON file are fallbacks.
-        // Sources start together; the first valid answer in this order wins.
+        // Use the same-origin-safe Cloudflare Worker first; a fresh same-origin JSON file is the fallback.
+        // The browser never calls Aparat directly, avoiding its CORS-blocked API response.
         const LIVE_STATUS_API = 'https://uniquetaha-live-status.tahakazrwny.workers.dev/live-status';
         const LIVE_STATUS_SOURCES = [
             { url: LIVE_STATUS_API, timeoutMs: 5000, maxAgeMs: 5 * 60 * 1000 },
-            { url: 'https://www.aparat.com/api/fa/v2/Live/LiveStream/show/username/uniquetaha', timeoutMs: 5000, maxAgeMs: Infinity, simple: true, format: 'aparat' },
             { url: '/live-status.json', timeoutMs: 6000, maxAgeMs: 45 * 60 * 1000, bustCache: true }
-        ].filter(source => source.url);
+        ];
         const liveStatus = document.getElementById('liveStatus');
         const liveStatusText = document.getElementById('liveStatusText');
         const liveCta = document.getElementById('liveCta');
