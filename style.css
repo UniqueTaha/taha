@@ -2262,3 +2262,11 @@
 }
 .fx-controls>a.pubg-profile-btn:hover .pubg-profile-icon{transform:translateY(-2px) rotate(-5deg);filter:drop-shadow(0 0 8px rgba(255,57,88,.72))}
 @media(prefers-reduced-motion:reduce){.radar-expand,.pubg-profile-icon{transition:none}}
+
+
+/* Minimap expand control: original gold icon only, no purple glow. */
+.radar-expand{background:transparent!important;border:0!important;box-shadow:none!important;color:#ffd27a!important}
+.radar-expand-frame,.radar-expand-cross{stroke:#ffd27a!important}
+.radar-expand-core{fill:rgba(255,210,122,.08)!important;stroke:#ffd27a!important}
+.radar-expand:hover,.radar-expand[aria-pressed="true"]{background:rgba(255,210,122,.08)!important;border:0!important;box-shadow:none!important;color:#ffd27a!important;transform:scale(1.04)}
+.radar-expand:hover .radar-expand-core,.radar-expand[aria-pressed="true"] .radar-expand-core{fill:rgba(255,210,122,.16)!important;stroke:#ffd27a!important}
