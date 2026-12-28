@@ -23,9 +23,36 @@ function switcher(){
  });
  document.body.appendChild(b);
 }
+function languageTarget(next){
+ var clean=path.replace(/^\\/en(?=\\/|$)/,'')||'/';
+ var target=next==='en'?(en?path:'/en'+(path==='/'||path==='/index.html'?'/':path)):(en?clean:path);
+ return target+location.search+location.hash;
+}
+function saveLanguage(next){
+ try{localStorage.setItem('ut-language',next);localStorage.setItem('ut-language-selected','1');}catch(e){}
+}
+function firstVisitDialog(){
+ try{if(localStorage.getItem('ut-language-selected')==='1'||localStorage.getItem('ut-language')==='fa'||localStorage.getItem('ut-language')==='en')return;}catch(e){}
+ if(document.getElementById('utLanguageWelcome'))return;
+ var modal=document.createElement('div');
+ modal.id='utLanguageWelcome';modal.className='ut-language-welcome';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','utWelcomeTitle');modal.setAttribute('data-no-translate','');
+ modal.innerHTML='<div class="ut-welcome-backdrop"></div><section class="ut-welcome-panel"><span class="ut-welcome-orbit ut-orbit-one"></span><span class="ut-welcome-orbit ut-orbit-two"></span><div class="ut-welcome-brand"><span class="ut-welcome-mark">UT</span><span>UNIQUE TAHA</span></div><p class="ut-welcome-kicker">WELCOME · خوش آمدید</p><h2 id="utWelcomeTitle">Choose Your Language</h2><p class="ut-welcome-subtitle">زبان مورد نظرت را انتخاب کن</p><div class="ut-language-options"><button type="button" class="ut-language-option ut-option-fa" data-language="fa"><span class="ut-flag-wrap" aria-hidden="true"><span class="ut-flag ut-flag-iran"><i></i><b>الله</b><i></i></span></span><span class="ut-option-name">فارسی</span><span class="ut-option-caption">ورود به نسخه فارسی</span><span class="ut-option-arrow" aria-hidden="true">↗</span></button><button type="button" class="ut-language-option ut-option-en" data-language="en"><span class="ut-flag-wrap" aria-hidden="true"><span class="ut-flag ut-flag-uk"><i></i></span></span><span class="ut-option-name">English</span><span class="ut-option-caption">Continue in English</span><span class="ut-option-arrow" aria-hidden="true">↗</span></button></div><p class="ut-welcome-foot">YOU CAN CHANGE THE LANGUAGE ANYTIME</p></section>';
+ document.body.appendChild(modal);
+ modal.querySelectorAll('[data-language]').forEach(function(button){
+  button.addEventListener('click',function(){
+   var next=button.getAttribute('data-language');
+   if(button.disabled)return;
+   button.classList.add('is-selected');
+   modal.classList.add('is-confirming');
+   modal.querySelectorAll('[data-language]').forEach(function(other){other.disabled=true;});
+   saveLanguage(next);
+   window.setTimeout(function(){location.href=languageTarget(next);},420);
+  });
+ });
+}
 function apply(){
  document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';
- walk(document.body);switcher();
+ walk(document.body);switcher();firstVisitDialog();
  var title=document.querySelector('title');if(title){var t=tr(title.textContent);if(t!==title.textContent)title.textContent=t;}
  document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]').forEach(function(m){var v=m.content,t=tr(v);if(t!==v)m.content=t;});
  var loc=document.querySelector('meta[property="og:locale"]');if(loc)loc.content=en?'en_US':'fa_IR';
