@@ -1,0 +1,31 @@
+/* Pastel Liquid Glass theme — opt-in only; default Gaming theme is untouched. */
+html.theme-pastel{color-scheme:light;--pg-ink:#414052;--pg-muted:#777589;--pg-line:rgba(255,255,255,.78);--pg-shadow:0 18px 48px rgba(111,105,145,.13)}
+html.theme-pastel body{background:radial-gradient(ellipse at 12% 8%,#ffe4ee 0,transparent 34%),radial-gradient(ellipse at 88% 18%,#dfeaff 0,transparent 36%),radial-gradient(ellipse at 55% 95%,#e8e1ff 0,transparent 42%),linear-gradient(135deg,#f8f4fb,#eef4ff 52%,#fff4f5)!important;color:var(--pg-ink)!important;background-attachment:fixed!important}
+html.theme-pastel .container,html.theme-pastel .profile-page{color:var(--pg-ink)}
+html.theme-pastel .header,html.theme-pastel .social-card,html.theme-pastel .info-section,html.theme-pastel .faq-item,html.theme-pastel .footer,html.theme-pastel .radar,html.theme-pastel .radar-body,html.theme-pastel .radar-disc,html.theme-pastel .topbar,html.theme-pastel .lobby,html.theme-pastel .profile-card,html.theme-pastel .identity-card,html.theme-pastel .stat-card,html.theme-pastel .copy-panel,html.theme-pastel .profile-section,html.theme-pastel .player-card,html.theme-pastel .account-card{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.43))!important;border:1px solid var(--pg-line)!important;border-radius:22px!important;box-shadow:var(--pg-shadow),inset 0 1px 0 rgba(255,255,255,.95)!important;-webkit-backdrop-filter:blur(22px) saturate(135%)!important;backdrop-filter:blur(22px) saturate(135%)!important;color:var(--pg-ink)!important}
+html.theme-pastel .header{padding:30px 22px}
+html.theme-pastel .site-name,html.theme-pastel .site-name-fa,html.theme-pastel .subtitle,html.theme-pastel .tagline,html.theme-pastel .social-card h2,html.theme-pastel .social-card p,html.theme-pastel .info-section h2,html.theme-pastel .info-section p,html.theme-pastel .footer,html.theme-pastel .footer p,html.theme-pastel .topbar-mark,html.theme-pastel .profile-page h1,html.theme-pastel .profile-page h2,html.theme-pastel .profile-page h3,html.theme-pastel .profile-page p,html.theme-pastel .profile-page label{color:var(--pg-ink)!important;text-shadow:none!important}
+html.theme-pastel .social-card a,html.theme-pastel .info-section a,html.theme-pastel .footer a,html.theme-pastel .back-link{color:#7771a8!important}
+html.theme-pastel .social-card a,html.theme-pastel .live-cta,html.theme-pastel .fx-btn,html.theme-pastel .copy-link-button,html.theme-pastel .copy-button,html.theme-pastel .back-link,html.theme-pastel .radar-toggle,html.theme-pastel .radar-expand{color:#55516e!important;background:rgba(255,255,255,.68)!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(115,105,150,.10)!important;text-shadow:none!important}
+html.theme-pastel .social-card a:hover,html.theme-pastel .live-cta:hover,html.theme-pastel .fx-btn:hover,html.theme-pastel .copy-link-button:hover,html.theme-pastel .copy-button:hover,html.theme-pastel .back-link:hover{background:rgba(255,255,255,.92)!important;transform:translateY(-2px)}
+html.theme-pastel .live-status-dot,html.theme-pastel .radar-live{filter:none!important;box-shadow:0 0 0 4px rgba(115,190,160,.15)!important}
+html.theme-pastel .keycap,html.theme-pastel kbd{color:#7771a8!important;background:rgba(255,255,255,.65)!important;border-color:rgba(150,145,190,.28)!important}
+html.theme-pastel .radar{color:var(--pg-ink)!important}
+html.theme-pastel .radar-map-node span,html.theme-pastel .radar-map-node{color:#514e68!important;text-shadow:0 1px 4px rgba(255,255,255,.9)!important}
+html.theme-pastel .radar-expand{background:transparent!important;border:0!important;box-shadow:none!important}
+html.theme-pastel .radar-expand-frame,html.theme-pastel .radar-expand-cross{stroke:#827ca7!important}
+html.theme-pastel .radar-expand-core{fill:rgba(130,124,167,.10)!important;stroke:#827ca7!important}
+html.theme-pastel .radar-expand:hover,html.theme-pastel .radar-expand[aria-pressed="true"]{background:rgba(255,255,255,.45)!important;box-shadow:none!important}
+html.theme-pastel .hp-bar,html.theme-pastel .compass,html.theme-pastel .killfeed,html.theme-pastel .stars,html.theme-pastel .nebula,html.theme-pastel .cursor-glow{opacity:0!important;pointer-events:none!important}
+html.theme-pastel .site-logo{filter:drop-shadow(0 5px 12px rgba(110,100,150,.18))}
+html.theme-pastel .lobby-image{filter:saturate(.88)}
+html.theme-pastel .profile-page .bg,html.theme-pastel .bg{opacity:.12!important}
+html.theme-pastel .profile-page input,html.theme-pastel .profile-page .value,html.theme-pastel .profile-page code{color:#514e68!important;background:rgba(255,255,255,.65)!important;border-color:rgba(150,145,190,.3)!important}
+html.theme-pastel .footer-hint{color:var(--pg-muted)!important}
+html.theme-pastel .pubg-profile-icon{filter:none!important}
+.ut-theme-switch{position:fixed;z-index:10051;top:16px;left:18px;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(12,10,17,.88);color:#fff;font:700 11px/1.2 'Segoe UI',Tahoma,sans-serif;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .2s,background .2s,border-color .2s}
+html[dir="ltr"] .ut-theme-switch{left:auto;right:18px}
+.ut-theme-switch:hover{transform:translateY(-2px)}.ut-theme-switch svg{width:17px;height:17px;flex:none}.ut-theme-switch .ut-theme-name{white-space:nowrap}
+html.theme-pastel .ut-theme-switch{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95);color:#514e68;box-shadow:0 6px 20px rgba(110,100,150,.12)}
+@media(max-width:600px){.ut-theme-switch{top:10px;left:10px;min-height:34px;padding:6px 9px;gap:6px;font-size:10px}html[dir="ltr"] .ut-theme-switch{right:10px;left:auto}.ut-theme-switch svg{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){.ut-theme-switch{transition:none}}
