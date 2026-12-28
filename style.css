@@ -2207,3 +2207,58 @@
   .radar-map-node[data-social="true"] span { font-size: 7px; }
   .radar[data-expanded="true"] .radar-map-node[data-social="true"] span { font-size: 7px; }
 }
+
+
+/* Neon tactical icons: minimap expansion + PUBG profile footer link */
+.radar-expand{
+  position:relative;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  overflow:hidden;
+  color:#e7d5ff;
+  background:linear-gradient(145deg,rgba(23,9,37,.96),rgba(8,5,16,.98));
+  border:1px solid rgba(164,91,255,.72);
+  box-shadow:inset 0 0 12px rgba(145,55,255,.18),0 0 12px rgba(145,55,255,.18);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.radar-expand svg{width:24px;height:24px;display:block;overflow:visible}
+.radar-expand-frame,.radar-expand-cross{fill:none;stroke:#e6cfff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.radar-expand-core{fill:rgba(255,43,82,.2);stroke:#ff496b;stroke-width:2}
+.radar-expand:hover,.radar-expand[aria-pressed="true"]{
+  color:#fff;
+  border-color:#ff496b;
+  background:linear-gradient(145deg,rgba(77,13,65,.98),rgba(15,7,28,.98));
+  box-shadow:inset 0 0 14px rgba(255,55,110,.22),0 0 8px rgba(255,55,110,.7),0 0 22px rgba(145,55,255,.38);
+  transform:translateY(-1px) scale(1.05);
+}
+.radar-expand:hover .radar-expand-core,.radar-expand[aria-pressed="true"] .radar-expand-core{fill:rgba(255,65,105,.42);stroke:#fff}
+.radar-expand:active{transform:scale(.94)}
+.radar-expand:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fx-controls>a.pubg-profile-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:38px;
+  padding:5px 13px;
+  border-color:rgba(255,55,82,.48);
+  background:linear-gradient(135deg,rgba(255,45,75,.12),rgba(143,43,255,.10));
+  box-shadow:inset 0 1px rgba(255,255,255,.06);
+}
+.pubg-profile-icon{width:25px;height:25px;flex:none;filter:drop-shadow(0 0 5px rgba(255,57,88,.42));transition:transform .25s ease,filter .25s ease}
+.pubg-icon-shield{fill:rgba(255,43,71,.12);stroke:#ff526b;stroke-width:1.6;stroke-linejoin:round}
+.pubg-icon-helmet{fill:#e9e3f3;stroke:#fff;stroke-width:1.1;stroke-linejoin:round}
+.pubg-icon-visor{fill:#251c2c;stroke:#ff526b;stroke-width:1.1;stroke-linejoin:round}
+.pubg-icon-detail{fill:none;stroke:#ffb21a;stroke-width:1.35;stroke-linecap:round}
+.fx-controls>a.pubg-profile-btn:hover{
+  border-color:#ff526b;
+  color:#fff;
+  background:linear-gradient(135deg,rgba(255,45,75,.24),rgba(143,43,255,.18));
+  box-shadow:0 0 18px rgba(255,45,75,.2),inset 0 1px rgba(255,255,255,.1);
+}
+.fx-controls>a.pubg-profile-btn:hover .pubg-profile-icon{transform:translateY(-2px) rotate(-5deg);filter:drop-shadow(0 0 8px rgba(255,57,88,.72))}
+@media(prefers-reduced-motion:reduce){.radar-expand,.pubg-profile-icon{transition:none}}
