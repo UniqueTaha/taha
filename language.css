@@ -95,3 +95,19 @@ html[lang="en"] #about-en{display:block!important}
 @keyframes utFlagSelect{50%{transform:scale(1.2) rotateY(18deg)}}
 @media(max-width:480px){.ut-language-welcome{padding:14px}.ut-welcome-panel{padding:29px 18px 22px;border-radius:20px}.ut-language-options{gap:9px}.ut-language-option{min-height:145px;padding:15px 7px}.ut-option-name{font-size:15px}.ut-option-caption{font-size:9px}.ut-welcome-foot{font-size:7px;letter-spacing:1.4px}}
 @media(prefers-reduced-motion:reduce){.ut-language-welcome,.ut-language-welcome *{animation:none!important;transition:none!important}}
+
+
+/* Animated FA / EN emblems — no country flags. */
+.ut-language-emblem{position:relative;display:grid;place-items:center;width:52px;height:42px;isolation:isolate}
+.ut-language-emblem:before,.ut-language-emblem:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,55,70,.5);border-radius:12px;transform:rotate(45deg);animation:utEmblemOrbit 7s linear infinite}
+.ut-language-emblem:after{inset:8px;border-color:rgba(255,255,255,.2);transform:rotate(0);animation:utEmblemPulse 2.4s ease-in-out infinite}
+.ut-language-emblem span{position:relative;z-index:2;display:grid;place-items:center;width:38px;height:30px;border:1px solid rgba(255,65,80,.75);border-radius:8px;background:linear-gradient(145deg,#321018,#09090d);color:#fff;font:900 13px/1 'Segoe UI',Tahoma,sans-serif;letter-spacing:1.5px;text-shadow:0 0 12px rgba(255,50,70,.9);box-shadow:0 0 18px rgba(255,35,50,.2),inset 0 0 12px rgba(255,35,50,.12);animation:utEmblemFloat 3s ease-in-out infinite}
+.ut-language-emblem i{position:absolute;z-index:1;width:5px;height:5px;border-radius:50%;background:#ff5966;box-shadow:0 0 10px 3px rgba(255,50,70,.7);animation:utEmblemSpark 2.8s ease-in-out infinite}
+.ut-emblem-fa:before{border-radius:50% 50% 50% 8px}
+.ut-emblem-en:before{border-radius:8px 50% 8px 50%;animation-direction:reverse}
+.ut-emblem-en span{border-color:rgba(255,255,255,.6);text-shadow:0 0 12px rgba(255,255,255,.65)}
+@keyframes utEmblemOrbit{to{transform:rotate(405deg)}}
+@keyframes utEmblemPulse{0%,100%{opacity:.35;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes utEmblemFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
+@keyframes utEmblemSpark{0%,100%{transform:translate(20px,-13px);opacity:.25}50%{transform:translate(-19px,13px);opacity:1}}
+.ut-language-option:hover .ut-language-emblem span{box-shadow:0 0 25px rgba(255,35,50,.42),inset 0 0 16px rgba(255,35,50,.2)}
