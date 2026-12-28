@@ -6,8 +6,9 @@ var dict={"رد کردن":"Skip","استریمر پابجی موبایل":"PUBG 
 var reverse={};Object.keys(dict).forEach(function(k){reverse[dict[k]]=k;});
 function tr(s){return en?(dict[s]!==undefined?dict[s]:s):(reverse[s]!==undefined?reverse[s]:s);}
 function walk(root){
+ if(root.nodeType===1&&root.closest&&root.closest('[data-no-translate]'))return;
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];
- while(w.nextNode())if(w.currentNode.nodeValue.trim())a.push(w.currentNode);
+ while(w.nextNode())if(w.currentNode.nodeValue.trim()&&!(w.currentNode.parentElement&&w.currentNode.parentElement.closest('[data-no-translate]')))a.push(w.currentNode);
  a.forEach(function(n){var s=n.nodeValue,lead=(s.match(/^\s*/) || [''])[0],tail=(s.match(/\s*$/)||[''])[0],v=s.trim(),t=tr(v);if(t!==v)n.nodeValue=lead+t+tail;});
  root.querySelectorAll('*').forEach(function(e){['title','aria-label','data-copied-label','alt','placeholder'].forEach(function(k){if(e.hasAttribute(k)){var v=e.getAttribute(k),t=tr(v);if(t!==v)e.setAttribute(k,t);}});});
 }
@@ -24,7 +25,7 @@ function switcher(){
  document.body.appendChild(b);
 }
 function languageTarget(next){
- var clean=path.replace(/^\\/en(?=\\/|$)/,'')||'/';
+ var clean=path.replace(/^\/en(?=\/|$)/,'')||'/';
  var target=next==='en'?(en?path:'/en'+(path==='/'||path==='/index.html'?'/':path)):(en?clean:path);
  return target+location.search+location.hash;
 }
