@@ -14,7 +14,7 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-URL = os.environ.get("APARAT_STATUS_URL", "https://www.aparat.com/api/fa/v2/Live/LiveStream/show/username/uniquetaha")
+URL = os.environ.get("LIVE_STATUS_URL", os.environ.get("APARAT_STATUS_URL", "https://uniquetaha-live-status.tahakazrwny.workers.dev/live-status"))
 OUT = os.environ.get("LIVE_STATUS_FILE", "live-status.json")
 HEARTBEAT_MIN = int(os.environ.get("HEARTBEAT_MIN", "20"))
 
@@ -27,7 +27,7 @@ def fetch_status():
     })
     with urllib.request.urlopen(req, timeout=15) as resp:
         if resp.status != 200:
-            raise RuntimeError(f"Aparat returned HTTP {resp.status}")
+            raise RuntimeError(f"Live status source returned HTTP {resp.status}")
         data = json.loads(resp.read().decode("utf-8"))
 
     candidates = [
