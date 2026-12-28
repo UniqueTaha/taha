@@ -43,3 +43,55 @@ html[lang="en"] .footer-text bdi[dir="ltr"]{direction:ltr!important;unicode-bidi
   flex-direction: row !important;
   text-align: center !important;
 }
+
+
+/* First-visit language welcome — keeps the existing black/red Unique Taha identity. */
+html[lang="fa"] #about-en{display:none!important}
+html[lang="en"] #about{display:none!important}
+html[lang="en"] #about-en{display:block!important}
+.ut-language-welcome{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:22px;isolation:isolate;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+.ut-language-welcome.is-confirming{opacity:0;visibility:hidden}
+.ut-welcome-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(95,0,15,.35),transparent 58%),rgba(2,2,5,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:utBackdropIn .55s ease both}
+.ut-welcome-panel{position:relative;overflow:hidden;width:min(100%,510px);padding:36px 34px 26px;border:1px solid rgba(255,45,58,.38);border-radius:24px;background:linear-gradient(145deg,rgba(23,8,13,.97),rgba(5,5,9,.98) 62%);box-shadow:0 24px 90px rgba(0,0,0,.65),0 0 42px rgba(255,25,45,.12),inset 0 1px rgba(255,255,255,.06);text-align:center;animation:utPanelIn .7s cubic-bezier(.16,1,.3,1) both}
+.ut-welcome-panel:before{content:"";position:absolute;inset:0 12% auto;height:1px;background:linear-gradient(90deg,transparent,#ff3344,transparent);box-shadow:0 0 18px #ff3344}
+.ut-welcome-brand{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font:800 12px/1 'Segoe UI',sans-serif;letter-spacing:3px}
+.ut-welcome-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,60,75,.7);border-radius:10px;color:#ff5360;font-size:12px;letter-spacing:0;box-shadow:0 0 18px rgba(255,35,50,.2)}
+.ut-welcome-kicker{position:relative;margin:25px 0 9px;color:#ff5966;font:700 10px/1.5 'Segoe UI',Tahoma,sans-serif;letter-spacing:2.5px}
+.ut-welcome-panel h2{position:relative;margin:0;color:#fff;font:800 clamp(23px,5vw,31px)/1.25 'Segoe UI',Tahoma,sans-serif;letter-spacing:-.7px}
+.ut-welcome-subtitle{position:relative;margin:9px 0 25px;color:#aaa;font:500 13px/1.8 Tahoma,sans-serif}
+.ut-language-options{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.ut-language-option{position:relative;display:flex;min-width:0;min-height:155px;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;padding:18px 12px 15px;border:1px solid rgba(255,255,255,.11);border-radius:17px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.015));color:#fff;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background .28s}
+.ut-language-option:before{content:"";position:absolute;inset:-70% auto -70% -55%;width:45%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:left .55s ease}
+.ut-language-option:hover,.ut-language-option:focus-visible{transform:translateY(-5px) scale(1.025);border-color:rgba(255,55,70,.8);background:linear-gradient(150deg,rgba(255,35,50,.15),rgba(255,255,255,.025));box-shadow:0 12px 30px rgba(255,25,45,.15),0 0 22px rgba(255,35,50,.1);outline:none}
+.ut-language-option:hover:before{left:120%}
+.ut-language-option:active{transform:translateY(-1px) scale(.985)}
+.ut-language-option:disabled{cursor:default}
+.ut-flag-wrap{display:grid;place-items:center;width:56px;height:42px;perspective:160px}
+.ut-flag{position:relative;display:block;width:52px;height:34px;overflow:hidden;border-radius:5px;box-shadow:0 4px 12px rgba(0,0,0,.45);transform-style:preserve-3d;animation:utFlagFloat 3.2s ease-in-out infinite}
+.ut-flag-iran{background:linear-gradient(to bottom,#239b56 0 33.33%,#fff 33.33% 66.66%,#da2637 66.66%)}
+.ut-flag-iran:before,.ut-flag-iran:after{content:"";position:absolute;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 8px);opacity:.85}
+.ut-flag-iran:before{top:11px}.ut-flag-iran:after{bottom:11px}
+.ut-flag-iran b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#d92739;font:900 13px/1 Tahoma}
+.ut-flag-uk{background:#17356f}
+.ut-flag-uk:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 42%,#fff 43% 48%,#c8102e 49% 53%,#fff 54% 59%,transparent 60%),linear-gradient(-32deg,transparent 42%,#fff 43% 48%,#c8102e 49% 53%,#fff 54% 59%,transparent 60%)}
+.ut-flag-uk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 39%,#fff 39% 61%,transparent 61%),linear-gradient(transparent 34%,#fff 34% 66%,transparent 66%);box-shadow:inset 7px 0 #c8102e,inset -7px 0 #c8102e,inset 0 5px #c8102e,inset 0 -5px #c8102e}
+.ut-flag-uk i{position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,transparent 44%,#fff 44% 56%,transparent 56%),linear-gradient(transparent 40%,#fff 40% 60%,transparent 60%);box-shadow:inset 10px 0 #17356f,inset -10px 0 #17356f,inset 0 7px #17356f,inset 0 -7px #17356f}
+.ut-option-name{font:800 17px/1.3 'Segoe UI',Tahoma,sans-serif}
+.ut-option-caption{color:#999;font:500 10px/1.5 'Segoe UI',Tahoma,sans-serif}
+.ut-option-arrow{position:absolute;right:12px;top:11px;color:#ff5966;font-size:15px;opacity:.65;transition:transform .25s,opacity .25s}
+.ut-language-option:hover .ut-option-arrow{transform:translate(2px,-2px);opacity:1}
+.ut-option-fa .ut-option-name{font-family:Tahoma,sans-serif}
+.ut-welcome-foot{position:relative;margin:23px 0 0;color:#68636a;font:700 8px/1.5 'Segoe UI',sans-serif;letter-spacing:2px}
+.ut-welcome-panel .ut-welcome-orbit{position:absolute;pointer-events:none;border:1px solid rgba(255,55,70,.11);border-radius:50%;animation:utOrbit 12s linear infinite}
+.ut-orbit-one{width:280px;height:280px;right:-170px;top:-190px}
+.ut-orbit-two{width:220px;height:220px;left:-150px;bottom:-150px;animation-direction:reverse!important}
+.ut-language-option.is-selected{border-color:#ff3344;box-shadow:0 0 0 2px rgba(255,50,65,.14),0 0 38px rgba(255,35,50,.3);animation:utSelectPulse .42s ease}
+.ut-language-option.is-selected .ut-flag{animation:utFlagSelect .42s ease}
+@keyframes utBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes utPanelIn{from{opacity:0;transform:translateY(25px) scale(.96);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes utFlagFloat{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-5px) rotateY(7deg)}}
+@keyframes utOrbit{to{transform:rotate(360deg)}}
+@keyframes utSelectPulse{50%{transform:scale(1.045)}}
+@keyframes utFlagSelect{50%{transform:scale(1.2) rotateY(18deg)}}
+@media(max-width:480px){.ut-language-welcome{padding:14px}.ut-welcome-panel{padding:29px 18px 22px;border-radius:20px}.ut-language-options{gap:9px}.ut-language-option{min-height:145px;padding:15px 7px}.ut-option-name{font-size:15px}.ut-option-caption{font-size:9px}.ut-welcome-foot{font-size:7px;letter-spacing:1.4px}}
+@media(prefers-reduced-motion:reduce){.ut-language-welcome,.ut-language-welcome *{animation:none!important;transition:none!important}}
