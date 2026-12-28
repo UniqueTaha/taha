@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch live status from Cloudflare Worker
         env:
-          APARAT_STATUS_URL: https://uniquetaha-live-status.tahakazrwny.workers.dev/live-status
+          LIVE_STATUS_URL: https://uniquetaha-live-status.tahakazrwny.workers.dev/live-status
         run: python3 update_live_status.py
       - name: Commit status when changed or stale
         run: |
