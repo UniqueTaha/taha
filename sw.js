@@ -1,10 +1,10 @@
 /* Unique Taha - service worker (offline support + installable app).
    Change VERSION whenever clients should replace their old cache. */
 'use strict';
-const VERSION = '2026-12-28-radar-magnifier';   // rewritten by bump-version.py
+const VERSION = '2026-12-28-radar-icon-fix';   // rewritten by bump-version.py
 const CACHE = 'uniquetaha-' + VERSION;
 /* BUMP:ASSETS */
-const ASSETS = ['/style.css?v=radarmagnifier1', '/app.js?v=e71be902', '/fx.js?v=88de5215', '/pwa.js?v=0ded139f', '/i18n.js?v=3', '/language.css?v=6'];
+const ASSETS = ['/style.css?v=radarmagnifier1', '/app.js?v=e71be902', '/fx.js?v=radariconfix1', '/pwa.js?v=0ded139f', '/i18n.js?v=3', '/language.css?v=6'];
 /* /BUMP */
 // Only what the page needs to start offline. Big images (sprites, install icons) are cached the first time they are used.
 const CORE = ['/', '/index.html', '/en/', '/pubg-profile.html', '/en/pubg-profile.html', '/site.webmanifest', '/logo.webp', '/favicon-32.png', '/app-icon.webp'].concat(ASSETS);
