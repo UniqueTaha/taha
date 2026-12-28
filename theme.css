@@ -29,3 +29,10 @@ html[dir="ltr"] .ut-theme-switch{left:auto;right:18px}
 html.theme-pastel .ut-theme-switch{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95);color:#514e68;box-shadow:0 6px 20px rgba(110,100,150,.12)}
 @media(max-width:600px){.ut-theme-switch{top:10px;left:10px;min-height:34px;padding:6px 9px;gap:6px;font-size:10px}html[dir="ltr"] .ut-theme-switch{right:10px;left:auto}.ut-theme-switch svg{width:15px;height:15px}}
 @media(prefers-reduced-motion:reduce){.ut-theme-switch{transition:none}}
+
+/* PUBG profile page components */
+html.theme-pastel .player-strip,html.theme-pastel .panel,html.theme-pastel .panel-body,html.theme-pastel .data-row,html.theme-pastel .chips,html.theme-pastel .feedback,html.theme-pastel .emblem,html.theme-pastel .player-title,html.theme-pastel .profile-image,html.theme-pastel .shot-frame{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.46))!important;border-color:rgba(255,255,255,.88)!important;box-shadow:0 12px 34px rgba(111,105,145,.12),inset 0 1px rgba(255,255,255,.95)!important;color:#414052!important}
+html.theme-pastel .kicker,html.theme-pastel .letters,html.theme-pastel .digits,html.theme-pastel .subtitle,html.theme-pastel .data-label,html.theme-pastel .data-value,html.theme-pastel .data-id,html.theme-pastel .caption,html.theme-pastel .panel-intro,html.theme-pastel .panel-note,html.theme-pastel .footer-mark{color:#55516e!important;text-shadow:none!important}
+html.theme-pastel .data-icon,html.theme-pastel .heading-icon,html.theme-pastel .ico{color:#817ba7!important;filter:none!important}
+html.theme-pastel .emblem-ring,html.theme-pastel .emblem-hex{stroke:#aaa4c8!important}
+html.theme-pastel .lobby-vignette{opacity:.22!important}
