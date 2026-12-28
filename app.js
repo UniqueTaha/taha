@@ -107,7 +107,7 @@
         function renderLiveStatus(status) {
             const labels = {
                 live: { status: '🔴 لایو در حال برگزاری است', cta: 'تماشای لایو در آپارات' },
-                offline: { status: '⚫ در حال حاضر آفلاین است', cta: 'مشاهدهٔ کانال آپارات' },
+                offline: { status: 'در حال حاضر آفلاین است', cta: 'مشاهدهٔ کانال آپارات' },
                 unknown: { status: 'وضعیت لایو فعلاً در دسترس نیست', cta: 'رفتن به لینک لایو در آپارات' },
                 checking: { status: 'در حال بررسی وضعیت لایو...', cta: 'بررسی وضعیت آپارات...' }
             };
@@ -121,6 +121,12 @@
             }
 
             liveStatus.dataset.state = normalizedStatus;
+            const statusIcon = document.getElementById('liveStatusIcon');
+            if (statusIcon) {
+                statusIcon.innerHTML = normalizedStatus === 'offline'
+                    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M8.5 8.5a5 5 0 0 1 7 7M5.2 10.2a10 10 0 0 1 2.1-1.6M18.8 10.2a10 10 0 0 0-1.2-1"/><path d="M2 7.5a15 15 0 0 1 4.1-2.7M22 7.5a15 15 0 0 0-4.1-2.7"/></svg>'
+                    : '';
+            }
             liveStatusText.textContent = label.status;
             liveCta.dataset.state = normalizedStatus;
             liveCtaText.textContent = label.cta;
