@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch Aparat's public live status and write live-status.json (same-origin fallback for the site).
+"""Fetch live status from the Cloudflare Worker and write live-status.json (same-origin fallback for the site).
 
 Safety rules:
-- If Aparat cannot be reached or returns something unexpected, the existing file is left untouched
+- If the Worker cannot be reached or returns something unexpected, the existing file is left untouched
   (it goes stale and the page shows "unknown"). We never write "offline" because of an error.
+- A failed check exits non-zero so GitHub Actions reports the failure instead of a misleading success.
 - The file is only rewritten when the status changed or the last check is older than HEARTBEAT_MIN,
   so the repository does not get a commit every 5 minutes.
 """
@@ -52,9 +53,9 @@ def fetch_status():
 def main():
     try:
         status = fetch_status()
-    except Exception as exc:  # network error, blocked IP, API change...
-        print(f"WARNING: could not read Aparat status, leaving {OUT} unchanged: {exc}")
-        return 0
+    except Exception as exc:  # Worker/network/API error...
+        print(f"ERROR: could not read live status from Worker; leaving {OUT} unchanged: {exc}", file=sys.stderr)
+        return 1
 
     now = datetime.now(timezone.utc)
     try:
