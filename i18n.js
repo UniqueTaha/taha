@@ -64,5 +64,20 @@ try{
  if(saved==='fa'&&en){location.replace((path.replace(/^\/en(?=\/|$)/,'')||'/')+location.search+location.hash);return;}
 }catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
-new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===3){var s=n.nodeValue.trim(),t=tr(s);if(t!==s)n.nodeValue=n.nodeValue.replace(s,t);}else if(n.nodeType===1)walk(n);});});}).observe(document.documentElement,{childList:true,subtree:true});
+var pendingRoots=new Set(),observerFrame=0;
+function translateAddedNode(n){
+ if(n.nodeType===3){var s=n.nodeValue.trim(),t=tr(s);if(t!==s)n.nodeValue=n.nodeValue.replace(s,t);return;}
+ if(n.nodeType!==1||n.closest('[data-no-translate]'))return;
+ walk(n);
+}
+function flushAddedNodes(){
+ observerFrame=0;
+ var roots=Array.from(pendingRoots);pendingRoots.clear();
+ roots=roots.filter(function(n){return n.isConnected&&!roots.some(function(other){return other!==n&&other.nodeType===1&&other.contains(n);});});
+ roots.forEach(translateAddedNode);
+}
+new MutationObserver(function(records){
+ records.forEach(function(r){r.addedNodes.forEach(function(n){pendingRoots.add(n);});});
+ if(pendingRoots.size&&!observerFrame)observerFrame=requestAnimationFrame(flushAddedNodes);
+}).observe(document.documentElement,{childList:true,subtree:true});
 })();
