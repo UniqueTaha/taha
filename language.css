@@ -111,3 +111,73 @@ html[lang="en"] #about-en{display:block!important}
 @keyframes utEmblemFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
 @keyframes utEmblemSpark{0%,100%{transform:translate(20px,-13px);opacity:.25}50%{transform:translate(-19px,13px);opacity:1}}
 .ut-language-option:hover .ut-language-emblem span{box-shadow:0 0 25px rgba(255,35,50,.42),inset 0 0 16px rgba(255,35,50,.2)}
+
+
+/* Welcome dialog refresh: opaque backdrop + pastel glass panel. */
+.ut-welcome-backdrop{
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(126,91,170,.16),transparent 42%),
+    radial-gradient(ellipse at 82% 78%,rgba(194,126,160,.12),transparent 40%),
+    #090910 !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+.ut-welcome-panel{
+  border:1px solid rgba(255,255,255,.82) !important;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,220,232,.94),transparent 52%),
+    radial-gradient(ellipse at 92% 92%,rgba(210,218,255,.92),transparent 54%),
+    linear-gradient(135deg,rgba(250,239,247,.96),rgba(231,235,255,.94) 55%,rgba(245,239,255,.96)) !important;
+  box-shadow:0 28px 90px rgba(0,0,0,.52),0 0 55px rgba(190,165,220,.16),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(135%);
+  backdrop-filter:blur(24px) saturate(135%);
+}
+.ut-welcome-panel:before{
+  background:linear-gradient(90deg,transparent,#d7a9c8,#b8b8e9,transparent) !important;
+  box-shadow:0 0 18px rgba(190,155,205,.55) !important;
+}
+.ut-welcome-brand{color:#383044 !important}
+.ut-welcome-mark{
+  border-color:rgba(151,111,157,.42) !important;
+  color:#805b88 !important;
+  background:rgba(255,255,255,.42);
+  box-shadow:0 4px 16px rgba(120,90,140,.12) !important;
+}
+.ut-welcome-kicker{color:#98708f !important}
+.ut-welcome-panel h2{color:#302b3b !important}
+.ut-welcome-subtitle{color:#716879 !important}
+.ut-language-option{
+  border-color:rgba(255,255,255,.9) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.34)) !important;
+  color:#393246 !important;
+  box-shadow:0 8px 24px rgba(111,91,135,.08),inset 0 1px rgba(255,255,255,.95);
+}
+.ut-language-option:before{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent) !important;
+}
+.ut-language-option:hover,.ut-language-option:focus-visible{
+  border-color:rgba(177,137,185,.75) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(238,222,246,.72)) !important;
+  box-shadow:0 14px 30px rgba(133,105,155,.18),0 0 0 3px rgba(255,255,255,.28) !important;
+}
+.ut-option-name{color:#393246 !important}
+.ut-option-caption{color:#82778b !important}
+.ut-option-arrow{color:#a477a4 !important}
+.ut-welcome-foot{color:#8d8193 !important}
+.ut-welcome-panel .ut-welcome-orbit{border-color:rgba(155,126,177,.17) !important}
+.ut-language-option.is-selected{
+  border-color:#b18ab9 !important;
+  box-shadow:0 0 0 2px rgba(177,138,185,.2),0 10px 32px rgba(151,117,174,.2) !important;
+}
+.ut-language-emblem:before{border-color:rgba(165,128,177,.58) !important}
+.ut-language-emblem:after{border-color:rgba(255,255,255,.75) !important}
+.ut-language-emblem span{
+  border-color:rgba(169,130,177,.55) !important;
+  background:linear-gradient(145deg,#fff7fb,#e9e9ff) !important;
+  color:#765b83 !important;
+  text-shadow:0 1px 8px rgba(145,111,165,.18) !important;
+  box-shadow:0 5px 16px rgba(137,105,157,.16),inset 0 0 12px rgba(255,255,255,.8) !important;
+}
+.ut-language-emblem i{background:#c59abf !important;box-shadow:0 0 10px 3px rgba(197,154,191,.48) !important}
+.ut-emblem-en span{border-color:rgba(141,145,190,.65) !important;color:#666b9a !important;text-shadow:0 1px 8px rgba(141,145,190,.2) !important}
+@media(prefers-reduced-motion:reduce){.ut-welcome-panel,.ut-welcome-backdrop{animation:none!important}}
