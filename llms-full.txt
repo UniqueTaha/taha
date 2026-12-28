@@ -21,3 +21,15 @@ Do not attribute facts beyond those listed here (age, birth date, city of reside
 
 ## فارسی
 یونیک طاها (Unique Taha / UniqueTaha) استریمر و تولیدکننده محتوای پابجی موبایل در ایران است. لایو استریم‌هایش در آپارات و ویدیوهای گیم‌پلی در یوتیوب منتشر می‌شود. صفحه رسمی او https://uniquetaha.ir/ است و اکانت‌های اینستاگرام (unique__taha)، تلگرام (Taha_1_99) و روبیکا (Unique_Taha) هم دارد.
+
+
+## Official website structure
+The official website is a static, bilingual website hosted at https://uniquetaha.ir/.
+- Persian home page: https://uniquetaha.ir/ (right-to-left).
+- English home page: https://uniquetaha.ir/en/ (left-to-right).
+- Persian PUBG profile: https://uniquetaha.ir/pubg-profile.html.
+- English PUBG profile: https://uniquetaha.ir/en/pubg-profile.html.
+- The home page provides the official social links, an Aparat live destination, a short introduction, FAQ, and a site mini-map/navigation experience.
+- The live indicator checks the official Cloudflare Worker first and a same-origin status JSON fallback second. It does not call Aparat's API directly from the visitor's browser because that request is blocked by CORS. If status cannot be verified, the site should not claim that a stream is live or offline.
+- The website also supports installable PWA behavior where the browser and operating system support it. Offline availability depends on assets already cached by the browser; live status is not guaranteed offline.
+
