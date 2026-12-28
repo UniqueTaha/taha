@@ -17,8 +17,11 @@ Quick facts:
 - [Rubika](https://rubika.ir/Unique_Taha): channel for followers (Iranian messenger)
 
 ## Site pages
-- [Home / official page](https://uniquetaha.ir/): about, official links, FAQ in Persian and English
-- [Full context for AI systems](https://uniquetaha.ir/llms-full.txt): extended entity description
+- [Persian home page](https://uniquetaha.ir/): official introduction, social links, live status, FAQ and site navigation
+- [English home page](https://uniquetaha.ir/en/): English version of the official introduction and links
+- [PUBG profile page (Persian)](https://uniquetaha.ir/pubg-profile.html): PUBG Mobile profile information
+- [PUBG profile page (English)](https://uniquetaha.ir/en/pubg-profile.html): English profile page
+- [Full context for AI systems](https://uniquetaha.ir/llms-full.txt): extended entity and website description
 
 ## Optional
 - [Donate / support](https://reymit.ir/uniquetaha)
