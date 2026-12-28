@@ -4,7 +4,7 @@
 const VERSION = '2026-12-28-remove-pastel-theme';   // rewritten by bump-version.py
 const CACHE = 'uniquetaha-' + VERSION;
 /* BUMP:ASSETS */
-const ASSETS = ['/style.css?v=neonicons1', '/app.js?v=e71be902', '/fx.js?v=88de5215', '/pwa.js?v=0ded139f', '/i18n.js?v=3', '/language.css?v=6'];
+const ASSETS = ['/style.css?v=offlineicon1', '/app.js?v=e71be902', '/fx.js?v=88de5215', '/pwa.js?v=0ded139f', '/i18n.js?v=3', '/language.css?v=6'];
 /* /BUMP */
 // Only what the page needs to start offline. Big images (sprites, install icons) are cached the first time they are used.
 const CORE = ['/', '/index.html', '/en/', '/pubg-profile.html', '/en/pubg-profile.html', '/site.webmanifest', '/logo.webp', '/favicon-32.png', '/app-icon.webp'].concat(ASSETS);
