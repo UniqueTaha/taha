@@ -271,7 +271,7 @@
             function toggleExpanded(){
                 var expanded=radar.getAttribute('data-expanded')!=='true';
                 radar.setAttribute('data-expanded',expanded?'true':'false');
-                if(expand){expand.setAttribute('aria-pressed',expanded?'true':'false');expand.setAttribute('aria-label',expanded?'بازگشت به نقشه گرد':'بزرگ‌نمایی نقشه');expand.textContent=expanded?'▣':'□';}
+                if(expand){var isEnglish=document.documentElement.lang==='en';var label=expanded?(isEnglish?'Return to round map':'بازگشت به نقشه گرد'):(isEnglish?'Expand map':'بزرگ‌نمایی نقشه');expand.setAttribute('aria-pressed',expanded?'true':'false');expand.setAttribute('aria-label',label);expand.setAttribute('title',label);}
                 requestAnimationFrame(function(){moveToY(targets[current>=0?current:0].y);});
             }
             if(expand)expand.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();toggleExpanded();});
