@@ -2270,3 +2270,10 @@
 .radar-expand-core{fill:rgba(255,210,122,.08)!important;stroke:#ffd27a!important}
 .radar-expand:hover,.radar-expand[aria-pressed="true"]{background:rgba(255,210,122,.08)!important;border:0!important;box-shadow:none!important;color:#ffd27a!important;transform:scale(1.04)}
 .radar-expand:hover .radar-expand-core,.radar-expand[aria-pressed="true"] .radar-expand-core{fill:rgba(255,210,122,.16)!important;stroke:#ffd27a!important}
+
+
+/* Offline live-status icon */
+.live-status-icon{display:none;width:15px;height:15px;flex:none;color:#aab2bd;align-items:center;justify-content:center}
+.live-status-icon svg{display:block;width:100%;height:100%}
+.hud-chips li[data-state="offline"] .live-status-dot{display:none}
+.hud-chips li[data-state="offline"] .live-status-icon{display:inline-flex}
