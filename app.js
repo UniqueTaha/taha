@@ -1,7 +1,7 @@
         // Create stars
         function createStars() {
             const starsContainer = document.getElementById('stars');
-            const numStars = document.documentElement.classList.contains('fx-lite') ? 45 : 150;      // lite mode: a third of the stars
+            const numStars = document.documentElement.classList.contains('fx-lite') ? 24 : 150;      // preserve full visuals; fewer static stars on low-power devices
 
             for (let i = 0; i < numStars; i++) {
                 const star = document.createElement('div');
@@ -21,7 +21,7 @@
 
         // Create floating particles
         function createParticles() {
-            if (document.documentElement.classList.contains('fx-lite')) { return; }                 // lite mode: no floating particles
+            if (document.documentElement.classList.contains('fx-lite') || document.documentElement.classList.contains('fx-calm')) { return; } // respect low-power and reduced-motion modes
             for (let i = 0; i < 20; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle';
@@ -65,7 +65,7 @@
 
         // Create meteors periodically
         function startMeteorShower() {
-            if (document.documentElement.classList.contains('fx-lite')) { return; }                 // lite mode: no shooting stars
+            if (document.documentElement.classList.contains('fx-lite') || document.documentElement.classList.contains('fx-calm')) { return; } // respect low-power and reduced-motion modes
             // Create initial meteors with delay
             for (let i = 0; i < 3; i++) {
                 setTimeout(() => {
@@ -329,13 +329,14 @@
         // Scroll to Top Button
         const scrollTopBtn = document.getElementById('scrollTop');
         
+        let scrollTopFrame = 0;
         window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-        });
+            if (scrollTopFrame) return;
+            scrollTopFrame = requestAnimationFrame(() => {
+                scrollTopFrame = 0;
+                scrollTopBtn.classList.toggle('visible', window.pageYOffset > 300);
+            });
+        }, { passive: true });
 
         scrollTopBtn.addEventListener('click', () => {
             window.scrollTo({
@@ -432,9 +433,17 @@
                 const heading = p * 360;
                 track.style.transform = 'translateX(' + (compass.clientWidth / 2 - (heading + 180) * PX) + 'px)';
             }
-            window.addEventListener('scroll', updateHud, { passive: true });
-            window.addEventListener('resize', updateHud);
-            window.addEventListener('load', updateHud);
+            let hudFrame = 0;
+            function scheduleHudUpdate() {
+                if (hudFrame) return;
+                hudFrame = requestAnimationFrame(() => {
+                    hudFrame = 0;
+                    updateHud();
+                });
+            }
+            window.addEventListener('scroll', scheduleHudUpdate, { passive: true });
+            window.addEventListener('resize', scheduleHudUpdate, { passive: true });
+            window.addEventListener('load', scheduleHudUpdate, { once: true });
             updateHud();
 
             // --- kill feed ---
